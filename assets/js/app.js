@@ -19,13 +19,13 @@
     amphipod: { rate: 0, load: 1, harm: 2 }
   };
   const MID_NODES = {
-    home: { label: "Itself, back home", def: "Biogeographic comparison: the invader in its new range vs. the same species in its native range.", col: 1 },
-    neigh: { label: "Native neighbours", def: "Community comparison: the invader vs. native species living in the same place today.", col: 1 },
-    time: { label: "Itself, over time", def: "Temporal comparison: newly invaded vs. long-invaded populations. Does release fade?", col: 1 },
-    kinds: { label: "Parasite kinds", term: "richness", def: "Richness: how many different kinds of parasite are found.", col: 2 },
-    load: { label: "Parasites per host", term: "abundance", def: "Abundance: average number of parasite individuals per host.", col: 2 },
-    rate: { label: "Infection rate", term: "prevalence", def: "Prevalence: share of hosts carrying at least one parasite.", col: 2 },
-    harm: { label: "Harm & resistance", term: "parasite-induced mortality", def: "Whether parasites kill the host, and whether it fights infection off.", col: 2 }
+    home: { label: "Itself, back home", def: "Compared with itself back home: the invader in its new range vs. the same species in its original (native) range. Example: Irish dace vs. dace in Britain and mainland Europe.", col: 1 },
+    neigh: { label: "Native neighbours", def: "Compared with native neighbours: the invader vs. local species living in the same place today. Example: round goby vs. native logperch in the same river.", col: 1 },
+    time: { label: "Itself, over time", def: "Compared with itself over time: recently arrived vs. long-established populations of the invader. Asks whether the escape from enemies fades.", col: 1 },
+    kinds: { label: "Parasite kinds", term: "richness", def: "Parasite kinds (richness): how many different types of parasite were found, not how many worms.", col: 2 },
+    load: { label: "Parasites per host", term: "abundance", def: "Parasites per host (abundance): the average number of parasite individuals per animal, counting uninfected ones as zero.", col: 2 },
+    rate: { label: "Infection rate", term: "prevalence", def: "Infection rate (prevalence): the percentage of animals carrying at least one parasite.", col: 2 },
+    harm: { label: "Harm & resistance", term: "parasite-induced mortality", def: "Harm & resistance: whether parasites kill the host, and whether the host fights infection off after contact.", col: 2 }
   };
   const VERDICT_POS = { supports: 86, supports_fading: 62, partial: 47 };
 
@@ -167,7 +167,7 @@
 
       <section class="section panel" id="sankey-section" aria-labelledby="sankey-h">
         <div class="section-head"><div><p class="kicker">Same name, three meanings</p><h2 id="sankey-h">Trace each study from comparison to verdict</h2></div>
-          <p>Follow a study's path. The second column is about <em>meaning</em> (what is compared); the third is about <em>measurement</em> (what is counted).</p></div>
+</div>
         <div class="sankey-desktop sankey-wrap">
           <div class="sankey-cols">
             <span><b>The study</b>case file</span>
@@ -183,7 +183,7 @@
             <span>Highlight:</span>
             ${D.studies.map((s) => `<button aria-pressed="false" data-hl="${s.id}"><span class="dot" style="background:${COLORS[s.id]}"></span>${s.case_no} ${esc(s.invader_short)}</button>`).join("")}
           </div>
-          <p class="sankey-note">Band width carries no quantity here: all bands are equal. Follow the paths, not the thickness. Click a box for a definition, a band for its source.</p>
+          <p class="sankey-note">Band width carries no quantity here: all bands are equal. Follow the paths, not the thickness. Hover over any box for an explanation; click a band for its source.</p>
           <div class="sankey-info" id="sankey-info" aria-live="polite">Hover or tap a study to trace its path.</div>
         </div>
         <div class="sankey-mobile">${D.studies.map(mobilePath).join("")}</div>
@@ -316,7 +316,7 @@
     ["home", "neigh", "time"].forEach((k, i) => (nodes[k] = { x: X[1], y: 40 + i * 120, ...MID_NODES[k] }));
     ["kinds", "load", "rate", "harm"].forEach((k, i) => (nodes[k] = { x: X[2], y: 15 + i * 98, ...MID_NODES[k] }));
     const vlabel = { supports: "Supports", supports_fading: "Supports, but fading", partial: "Partly supports" };
-    ["supports", "supports_fading", "partial"].forEach((k, i) => (nodes["v_" + k] = { x: X[3], y: 40 + i * 120, label: vlabel[k], verdict: k, def: "" }));
+    ["supports", "supports_fading", "partial"].forEach((k, i) => (nodes["v_" + k] = { x: X[3], y: 40 + i * 120, label: vlabel[k], verdict: k, def: { supports: "Supports: the results match what the enemy release hypothesis predicts.", supports_fading: "Supports, but fading: supported now, but the advantage shrinks as the invader picks up local parasites over time.", partial: "Partly supports: some predictions hold (less harm), others do not (infection rate)." }[k] }));
     const links = [];
     const off = { dace: -9, goby: 0, amphipod: 9 };
     D.studies.forEach((s) => {
@@ -354,12 +354,22 @@
         if (n.study) highlight(n.study);
         const box = $("#sankey-info");
         if (n.study) box.innerHTML = `<strong>Case ${study(n.study).case_no}:</strong> ${esc(n.def)} <a href="#/case/${n.study}">Open case file →</a>`;
-        else if (n.verdict) box.innerHTML = `<strong>${esc(n.label)}:</strong> ${D.studies.filter((s) => s.verdict === n.verdict).map((s) => esc(s.E.plain)).join(" ")}`;
-        else box.innerHTML = `<strong>${esc(n.label)}:</strong> ${esc(n.def)}${n.term ? ` <span class="pill">${esc(n.term)}</span>` : ""}`;
+        else if (n.verdict) box.innerHTML = `${esc(n.def)}<br><small>${D.studies.filter((s) => s.verdict === n.verdict).map((s) => esc(s.E.plain)).join(" ")}</small>`;
+        else box.innerHTML = esc(n.def);
       };
       grp.addEventListener("click", info);
       grp.addEventListener("keydown", (e) => { if (e.key === "Enter") info(); });
-      if (n.study) { grp.addEventListener("mouseenter", () => highlight(n.study)); grp.addEventListener("mouseleave", () => highlight(null)); }
+      const tip = $("#tip");
+      grp.addEventListener("mouseenter", () => {
+        if (n.study) highlight(n.study);
+        tip.innerHTML = n.study ? `<b>Case ${study(n.study).case_no}</b><br>${esc(n.def)}` : esc(n.def);
+        tip.hidden = false;
+      });
+      grp.addEventListener("mousemove", (e) => {
+        tip.style.left = Math.min(window.innerWidth - 300, e.clientX + 14) + "px";
+        tip.style.top = e.clientY + 16 + "px";
+      });
+      grp.addEventListener("mouseleave", () => { if (n.study) highlight(null); tip.hidden = true; });
       ng.append(grp);
     });
     function highlight(id) {
