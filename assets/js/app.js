@@ -242,8 +242,8 @@
       <h3>${esc(s.codename)}</h3>
       <span class="meta">${esc(s.invader)} · ${esc(s.habitat)}</span>
       <dl>
-        <dt>Compared with</dt><dd>${s.compared_against.map(esc).join("; ")}</dd>
-        <dt>Measured</dt><dd>${s.measures.map(esc).join("; ")}</dd>
+        <dt>Compared with</dt><dd>${s.compared_against.map((x) => `<span class="li">${esc(x)}</span>`).join("")}</dd>
+        <dt>Measured</dt><dd>${s.measures.map((x) => `<span class="li">${esc(x)}</span>`).join("")}</dd>
         <dt>Enemies</dt><dd>${esc(s.enemies)}</dd>
         <dt>Verdict</dt><dd><span class="verdict ${s.verdict}">${esc(s.verdict_label)}</span></dd>
       </dl>
@@ -288,6 +288,7 @@
   function meaningMap() {
     const cols = ["…itself, back in its home range", "…native species living alongside it"];
     const colTag = ["Biogeographic", "Community"];
+    const colShort = ["vs. itself at home", "vs. native neighbours"];
     const rows = ["Fewer enemies", "Less harm from enemies"];
     const rowSub = ["counts: kinds, worms, % infected", "deaths, resistance"];
     const colTip = [
@@ -305,11 +306,11 @@
         cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""} Click for the source.`)}">
             <span class="mm-case">${s.case_no} ${esc(s.invader_short)}${ch.clock ? ' <span class="clock" title="also tests time">⏱</span>' : ""}</span>
             <span class="mm-res ${ch.res}">${ch.resLabel}</span></button>`; }).join("")
-          : `<p class="mm-empty" data-tip="${esc(emptyTip)}">Not tested by these three studies.<br><small>Would an invader suffer less from enemies than it did at home?</small></p>`}</div>`;
+          : `<p class="mm-empty" data-tip="${esc(emptyTip)}"><span class="mm-long">Not tested by these three studies.<br><small>Would an invader suffer less from enemies than it did at home?</small></span><span class="mm-short">Not tested here</span></p>`}</div>`;
       });
     });
     return `<div class="mm"><div class="mm-corner">Compared with…<br><small>(meaning)</small></div>
-      ${cols.map((c, i) => `<div class="mm-head c${i}" data-tip="${esc(colTip[i])}"><span class="mm-pre">Compared with </span>${c}<span class="pill">${colTag[i]}</span></div>`).join("")}${cells}</div>`;
+      ${cols.map((c, i) => `<div class="mm-head c${i}" data-tip="${esc(colTip[i])}"><span class="mm-long">${c}</span><span class="mm-short">${colShort[i]}</span><span class="pill">${colTag[i]}</span></div>`).join("")}${cells}</div>`;
   }
   function initMap() {
     const tip = $("#tip");
@@ -322,8 +323,8 @@
       $$(".mm-chip").forEach((x) => x.classList.remove("on"));
       b.classList.add("on");
       const ch = MAP_CHIPS[+b.dataset.chip], s = study(ch.id);
-      const meas = s.O.items.map((it) => it.measure).join("; ");
-      $("#map-info").innerHTML = `<strong>Case ${s.case_no} · ${esc(s.codename)}</strong><br>${esc(ch.text)} ${srcBtn(s.id, s.E.items[ch.ref])}<br><small>Measured: ${esc(meas)}.</small> <a href="#/case/${s.id}">Open case file →</a>`;
+      const meas = s.O.items.map((it) => it.measure).join(" · ");
+      $("#map-info").innerHTML = `<strong>Case ${s.case_no} · ${esc(s.codename)}</strong><br>${esc(ch.text)} ${srcBtn(s.id, s.E.items[ch.ref])}<br><small>Measured: ${esc(meas)}</small> <a href="#/case/${s.id}">Open case file →</a>`;
     }));
   }
   /* ---------- SANKEY ---------- */
@@ -489,8 +490,8 @@
         <p class="plain">${termify(s.differs)}</p>
         <div class="crossref">${others.map((o) => `<div class="panel c-${o.id}" style="border-top:4px solid ${COLORS[o.id]}">
           <h3>vs. Case ${o.case_no}: ${esc(o.invader_short)}</h3>
-          <p><strong>Their comparison:</strong> ${o.compared_against.map(esc).join("; ")}</p>
-          <p><strong>Their measures:</strong> ${o.measures.map(esc).join("; ")}</p>
+          <p><strong>Their comparison:</strong><br>${o.compared_against.map((x) => `<span class="li">${esc(x)}</span>`).join("")}</p>
+          <p><strong>Their measures:</strong><br>${o.measures.map((x) => `<span class="li">${esc(x)}</span>`).join("")}</p>
           <p><strong>Their verdict:</strong> <span class="verdict ${o.verdict}">${esc(o.verdict_label)}</span></p>
           <a href="#/case/${o.id}">Open case ${o.case_no} →</a></div>`).join("")}</div>
         <div class="caveats" style="margin-top:1.4rem"><h3>Meaning or measurement?</h3>
@@ -686,7 +687,7 @@
       <h2>3. Extraction</h2>
       <p>Each paper was read in full. For every H, O, C and E statement we recorded a plain-language summary and its location (section, page, table or figure). Short verbatim passages are kept under 15 words. The verdict reflects each paper's own results, including findings that cut against the hypothesis. All extracted material is in <a href="data/studies.json">data/studies.json</a>, which the app reads directly.</p>
       <table><thead><tr><th>Case</th><th>Comparison (meaning)</th><th>Measures</th><th>Verdict</th></tr></thead><tbody>
-        ${D.studies.map((s) => `<tr><td>${s.case_no} ${esc(s.invader_short)}</td><td>${s.compared_against.map(esc).join("; ")}</td><td>${s.measures.map(esc).join("; ")}</td><td>${esc(s.verdict_label)}</td></tr>`).join("")}
+        ${D.studies.map((s) => `<tr><td>${s.case_no} ${esc(s.invader_short)}</td><td>${s.compared_against.map((x) => `<span class="li">${esc(x)}</span>`).join("")}</td><td>${s.measures.map((x) => `<span class="li">${esc(x)}</span>`).join("")}</td><td>${esc(s.verdict_label)}</td></tr>`).join("")}
       </tbody></table>
       <h2>4. Separating measurement from meaning</h2>
       <p>A difference counts as <em>measurement</em> when studies test the same claim with different variables or methods. It counts as <em>meaning</em> when the claim itself changes: a different comparison baseline, a claim about harm rather than enemy numbers, or an added claim about duration.</p>

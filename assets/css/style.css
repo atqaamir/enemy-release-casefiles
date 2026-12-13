@@ -318,18 +318,23 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 .ref-links { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; font-size: .86rem; }
 
 /* ---------- phone fixes ---------- */
-.mm-pre { display: none; }
+.mm-short { display: none; }
 @media (max-width: 700px) {
   .mm { display: flex; flex-direction: column; gap: .5rem; }
   .mm-corner, .mm-row { display: none; }
-  .mm-pre { display: inline; }
-  .mm-head { font-size: .9rem; }
+  .mm-long { display: none; } .mm-short { display: inline; }
+  .mm-head { font-size: .88rem; padding: .45rem .7rem; flex-wrap: nowrap; }
+  .mm-head .pill { font-size: .7rem; }
   .mm-head.c0 { order: 1; } .mm-cell.c0.r0 { order: 2; } .mm-cell.c0.r1 { order: 3; }
   .mm-head.c1 { order: 4; margin-top: .8rem; } .mm-cell.c1.r0 { order: 5; } .mm-cell.c1.r1 { order: 6; }
-  .mm-cell { min-height: 0; padding: .6rem; justify-content: flex-start; }
-  .mm-cell::before { content: attr(data-label); display: block; width: 100%; font: 600 .78rem var(--sans); color: #1d4a3e; background: #d9ece5; border-radius: 6px; padding: .3rem .55rem; }
-  .mm-chip { min-width: 0; flex: 1 1 100%; }
-  .mm-empty { text-align: left; }
+  .mm { gap: .35rem; }
+  .mm-cell { min-height: 0; padding: .4rem .5rem; gap: .35rem; justify-content: flex-start; align-items: center; border-width: 1.5px; }
+  .mm-cell::before { content: attr(data-label); display: block; width: 100%; font: 600 .72rem var(--sans); color: #1d4a3e; }
+  .mm-chip { min-width: 0; flex: 1 1 auto; flex-direction: row; align-items: center; justify-content: space-between; gap: .5rem; padding: .4rem .6rem; box-shadow: none; }
+  .mm-case { font-size: .84rem; } .mm-res { font-size: .68rem; white-space: nowrap; }
+  .mm-empty { text-align: left; font-size: .8rem; }
+  .mm-head.c1 { margin-top: .5rem; }
+  #map-info { font-size: .85rem; }
 
   .meter { padding-top: 5.6rem; }
   .meter-pin span { font-size: .72rem; }
@@ -356,3 +361,4 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
   .hypo-card small, .ref-item p { overflow-wrap: anywhere; }
 }
 .story, .method, .story *, .method * { min-width: 0; }
+.li { display: block; } .li + .li { margin-top: .15rem; }
