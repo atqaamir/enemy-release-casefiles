@@ -135,6 +135,7 @@
     const inMenu = ["home", "briefing", "lab", "method"].includes(key);
     $(".nav-drop > button").classList.toggle("active", inMenu);
     closeMenu();
+    window.scrollTo({ top: 0, behavior: "instant" });
     bindTerms($("#main"));
   }
 
