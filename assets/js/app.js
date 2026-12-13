@@ -153,8 +153,7 @@
       </section>
 
       <section class="section" aria-labelledby="cases-h">
-        <div class="section-head"><div><p class="kicker">The evidence</p><h2 id="cases-h">Three case files</h2></div>
-          <p>Each card is a summary. Open a case file for the full investigation, an interactive exhibit and a source for every statement.</p></div>
+        <div class="section-head"><div><p class="kicker">The evidence</p><h2 id="cases-h">Three case files</h2></div></div>
         <div class="cards">${D.studies.map(cardHTML).join("")}</div>
       </section>
 
