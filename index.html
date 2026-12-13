@@ -19,13 +19,18 @@
       <span class="brand-text"><strong>Enemy Release</strong><span>Three case files from freshwater ecology</span></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#/" data-route="home">Overview</a>
+      <div class="nav-drop">
+        <button type="button" aria-haspopup="true" aria-expanded="false">Overview <span aria-hidden="true">▾</span></button>
+        <div class="nav-menu" role="menu">
+          <a href="#/" data-route="home" role="menuitem">Dashboard<small>All three studies side by side</small></a>
+          <a href="#/briefing" data-route="briefing" role="menuitem">Briefing<small>Enemy release in 2 minutes</small></a>
+          <a href="#/lab" data-route="lab" role="menuitem">Data lab<small>Study designs and re-plotted results</small></a>
+          <a href="#/method" data-route="method" role="menuitem">Method<small>How it was built, references</small></a>
+        </div>
+      </div>
       <a href="#/case/dace" data-route="dace">Case 001</a>
       <a href="#/case/goby" data-route="goby">Case 002</a>
       <a href="#/case/amphipod" data-route="amphipod">Case 003</a>
-      <a href="#/briefing" data-route="briefing">Briefing</a>
-      <a href="#/lab" data-route="lab">Data lab</a>
-      <a href="#/method" data-route="method">Method</a>
     </nav>
   </header>
 

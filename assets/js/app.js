@@ -106,6 +106,18 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
+  /* ---------- nav dropdown ---------- */
+  function closeMenu() {
+    const d = $(".nav-drop"); if (!d) return;
+    d.classList.remove("open"); $("button", d).setAttribute("aria-expanded", "false");
+  }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".nav-drop > button");
+    if (btn) { const d = btn.parentElement, open = !d.classList.contains("open"); d.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); return; }
+    if (!e.target.closest(".nav-drop")) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+
   /* ---------- routing ---------- */
   function route() {
     const h = location.hash.replace(/^#\/?/, "");
@@ -120,6 +132,9 @@
     else renderHome();
     const active = $(`.nav a[data-route="${key}"]`);
     if (active) active.classList.add("active");
+    const inMenu = ["home", "briefing", "lab", "method"].includes(key);
+    $(".nav-drop > button").classList.toggle("active", inMenu);
+    closeMenu();
     bindTerms($("#main"));
   }
 
@@ -226,7 +241,6 @@
         <div class="refs-list">${D.studies.map((s) => { const src = D.sources[s.source]; return `<div class="ref-item c-${s.id}" data-case="${s.id}" role="link" tabindex="0" aria-label="Open case file ${s.case_no}">
           <span class="case-no">CASE ${s.case_no}</span>
           <p>${esc(src.authors_year)} <a class="ref-title" href="https://doi.org/${esc(src.doi)}" target="_blank" rel="noopener">${esc(src.title)}</a> ${esc(src.journal)}</p></div>`; }).join("")}</div>
-        <p class="sankey-note">Hypothesis: <a href="${esc(D.hypothesis.network_url)}" target="_blank" rel="noopener">Hi Knowledge invasion biology hypothesis network</a>; definition from Enders et al. 2020, Global Ecology and Biogeography 29:978-991. Full method and background references: <a href="#/method">Method</a>.</p>
       </section>`;
 
     initLens("H");
