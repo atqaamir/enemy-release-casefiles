@@ -215,7 +215,7 @@
         <div class="section-head"><div><p class="kicker">The same picture, simplified</p><h2 id="map-h">The meaning map</h2></div>
           <p>Each study asks a slightly different version of “enemy release”.</p></div>
         ${meaningMap()}
-        <div class="sankey-info" id="map-info" aria-live="polite">Tap or click any box or heading for an explanation. Grey codes (HA, AN, I, D) are the sub-hypothesis codes of the <a href="#/lab" data-lab-hik>Hi Knowledge expert annotations</a>.</div>
+        <div class="sankey-info" id="map-info" aria-live="polite">Tap or click any box or heading for an explanation. Hover or tap a grey code (HA, AN, I, D) to see what it means.</div>
         
       </section>
 
@@ -314,9 +314,25 @@
     { id: "amphipod", col: 1, row: 1, res: "supports", resLabel: "Partly supported", clock: false, code: "AND",
       text: "Harm: no sign of parasite-caused deaths in the invader, unlike 5 native lineages; but 2 native lineages did just as well.", ref: 1 }
   ];
+  const CODE_PARTS = {
+    HA: "home vs. away: the invader in its native vs. invaded range",
+    AN: "aliens vs. natives living in the same place",
+    I: "measured by infestation (enemy numbers, parasite loads)",
+    D: "measured by damage (harm the enemies cause)"
+  };
+  function codeTip(code) {
+    const one = (c) => {
+      if (CODE_PARTS[c]) return `${c} = ${CODE_PARTS[c]}`;
+      const cmp = c.slice(0, 2), ind = c.slice(2);
+      return `${c} = ${CODE_PARTS[cmp]}, ${CODE_PARTS[ind]}`;
+    };
+    return `Hi Knowledge code. ${code.split(/\s*\+\s*/).map(one).join("; ")}. These codes come from the network's expert-annotated sheet (see Data lab).`;
+  }
+  const codeSpan = (code) => `<span class="code" data-tip="${esc(codeTip(code))}" tabindex="0">${code}</span>`;
   function meaningMap() {
     const cols = ["Compared with itself in its home range", "Compared with native species living alongside it"];
-    const colTag = ["Biogeographic · HA", "Community · AN"];
+    const colTag = ["Biogeographic", "Community"];
+    const colCode = ["HA", "AN"];
     const colShort = ["vs. itself at home", "vs. native neighbours"];
     const rows = ["Fewer enemies", "Less harm from enemies"];
     const rowSub = ["counts: kinds, worms, % infected", "deaths, resistance"];
@@ -329,25 +345,31 @@
     const emptyTip = "Hi Knowledge code HAD: does the invader suffer less damage from enemies than in its home range? None of our three studies measured this, but the Hi Knowledge sheet lists 26 annotations that do (17 supporting).";
     let cells = "";
     rows.forEach((r, ri) => {
-      cells += `<div class="mm-row r${ri}" data-tip="${esc(rowTip[ri])}"><strong>${r} <span class="code">${["I", "D"][ri]}</span></strong><span>${rowSub[ri]}</span></div>`;
+      cells += `<div class="mm-row r${ri}" data-tip="${esc(rowTip[ri])}"><strong>${r} ${codeSpan(["I", "D"][ri])}</strong><span>${rowSub[ri]}</span></div>`;
       cols.forEach((c, ci) => {
         const chips = MAP_CHIPS.map((ch, i) => ({ ...ch, i })).filter((ch) => ch.col === ci && ch.row === ri);
         cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}" data-tip="${esc(rowTip[ri])}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · Hi Knowledge code ${ch.code} · ${ch.resLabel}: ${ch.text}${ch.clock ? " Also tests whether release lasts over time." : ""}${ch.hik ? " " + ch.hik : ""} Click for the source.`)}">
-            <span class="mm-case">${s.case_no} ${esc(s.invader_short)} <span class="code">${ch.code}</span></span>
+            <span class="mm-case">${s.case_no} ${esc(s.invader_short)} ${codeSpan(ch.code)}</span>
             <span class="mm-res ${ch.res}">${ch.resLabel}</span></button>`; }).join("")
           : `<p class="mm-empty" data-tip="${esc(emptyTip)}"><span class="mm-long">Not tested by these three studies.<br><small>Code HAD: 26 annotations in the Hi Knowledge sheet test it.</small></span><span class="mm-short">Not tested here · HAD</span></p>`}</div>`;
       });
     });
     return `<div class="mm"><div class="mm-corner"></div>
-      ${cols.map((c, i) => `<div class="mm-head c${i}" data-tip="${esc(colTip[i])}"><span class="mm-long">${c}</span><span class="mm-short">${colShort[i]}</span><span class="pill">${colTag[i]}</span></div>`).join("")}${cells}</div>`;
+      ${cols.map((c, i) => `<div class="mm-head c${i}" data-tip="${esc(colTip[i])}"><span class="mm-long">${c}</span><span class="mm-short">${colShort[i]}</span><span class="mm-tags"><span class="pill">${colTag[i]}</span>${codeSpan(colCode[i])}</span></div>`).join("")}${cells}</div>`;
   }
   function initMap() {
     const tip = $("#tip");
+    const sec = $("#map-section");
+    const tipEl = (t) => { const el = t.closest("[data-tip]"); return el && sec.contains(el) && !el.classList.contains("mm-cell") ? el : null; };
+    sec.addEventListener("mouseover", (e) => { const el = tipEl(e.target); if (el) { tip.textContent = el.dataset.tip; tip.hidden = false; } else tip.hidden = true; });
+    sec.addEventListener("mousemove", (e) => { tip.style.left = Math.min(window.innerWidth - 300, e.clientX + 14) + "px"; tip.style.top = e.clientY + 16 + "px"; });
+    sec.addEventListener("mouseleave", () => (tip.hidden = true));
+    $$("#map-section .code").forEach((c) => c.addEventListener("click", (e) => {
+      e.stopPropagation(); $("#map-info").textContent = c.dataset.tip;
+    }));
     $$("#map-section [data-tip]").forEach((el) => {
-      el.addEventListener("mouseenter", () => { if (el.classList.contains("mm-cell")) return; tip.textContent = el.dataset.tip; tip.hidden = false; });
-      el.addEventListener("mousemove", (e) => { tip.style.left = Math.min(window.innerWidth - 300, e.clientX + 14) + "px"; tip.style.top = e.clientY + 16 + "px"; });
-      el.addEventListener("mouseleave", () => (tip.hidden = true));
-      if (!el.classList.contains("mm-chip")) el.addEventListener("click", (e) => {
+      if (el.classList.contains("mm-chip") || el.classList.contains("code")) return;
+      el.addEventListener("click", (e) => {
         if (el.classList.contains("mm-cell") && e.target.closest(".mm-chip, .mm-empty")) return;
         $$(".mm-chip").forEach((x) => x.classList.remove("on"));
         $("#map-info").textContent = el.dataset.tip;
