@@ -215,7 +215,7 @@
         <div class="section-head"><div><p class="kicker">The same picture, simplified</p><h2 id="map-h">The meaning map</h2></div>
           <p>Each study asks a slightly different version of “enemy release”.</p></div>
         ${meaningMap()}
-        <div class="sankey-info" id="map-info" aria-live="polite">Tap or click any box or heading for an explanation. <span class="clock" aria-hidden="true">⏱</span> = the study also asks whether release lasts over time.</div>
+        <div class="sankey-info" id="map-info" aria-live="polite">Tap or click any box or heading for an explanation. Grey codes (HA, AN, I, D) are the sub-hypothesis codes of the <a href="#/lab" data-lab-hik>Hi Knowledge expert annotations</a>. <span class="clock" aria-hidden="true">⏱</span> = the study also asks whether release lasts over time.</div>
         
       </section>
 
@@ -305,18 +305,18 @@
 
   /* ---------- MEANING MAP ---------- */
   const MAP_CHIPS = [
-    { id: "dace", col: 0, row: 0, res: "supports", resLabel: "Supported", clock: true,
+    { id: "dace", col: 0, row: 0, res: "supports", resLabel: "Supported", clock: true, code: "HAI",
       text: "Irish dace carry 3 helminth species vs 24 in Great Britain and 84 in continental Europe; the newest populations carry fewest.", ref: 0 },
-    { id: "goby", col: 1, row: 0, res: "supports_fading", resLabel: "Supported, fading", clock: true,
+    { id: "goby", col: 1, row: 0, res: "supports_fading", resLabel: "Supported, fading", clock: true, code: "ANI", hik: "Listed in the Hi Knowledge sheet as ANI, Supported.",
       text: "Gobies: 8 parasite kinds vs 25 and 24 in two native fish, but kinds rose from 6 to 15 in Lake St. Clair within 15 years.", ref: 0 },
-    { id: "amphipod", col: 1, row: 0, res: "against", resLabel: "Not supported", clock: false,
+    { id: "amphipod", col: 1, row: 0, res: "against", resLabel: "Not supported", clock: false, code: "ANI",
       text: "Infection rate: the invader was less infected than 4 native lineages, similar to 2 and more infected than 1.", ref: 0 },
-    { id: "amphipod", col: 1, row: 1, res: "supports", resLabel: "Partly supported", clock: false,
+    { id: "amphipod", col: 1, row: 1, res: "supports", resLabel: "Partly supported", clock: false, code: "AND",
       text: "Harm: no sign of parasite-caused deaths in the invader, unlike 5 native lineages; but 2 native lineages did just as well.", ref: 1 }
   ];
   function meaningMap() {
     const cols = ["…itself, back in its home range", "…native species living alongside it"];
-    const colTag = ["Biogeographic", "Community"];
+    const colTag = ["Biogeographic · HA", "Community · AN"];
     const colShort = ["vs. itself at home", "vs. native neighbours"];
     const rows = ["Fewer enemies", "Less harm from enemies"];
     const rowSub = ["counts: kinds, worms, % infected", "deaths, resistance"];
@@ -326,16 +326,16 @@
     const rowTip = [
       "Release as fewer enemies: tested by counting parasites, i.e. how many kinds, how many worms per host, or what share of animals is infected.",
       "Release as less harm: the invader may still get infected, but suffers less from it, e.g. fewer parasite-caused deaths or better resistance. Fewer enemies only matter if they would have hurt the invader."];
-    const emptyTip = "This version would compare how much enemies harm the invader at home vs. in its new range, e.g. survival of infected fish in both ranges. None of the three studies measured this.";
+    const emptyTip = "Hi Knowledge code HAD: does the invader suffer less damage from enemies than in its home range? None of our three studies measured this, but the Hi Knowledge sheet lists 26 annotations that do (17 supporting).";
     let cells = "";
     rows.forEach((r, ri) => {
-      cells += `<div class="mm-row r${ri}" data-tip="${esc(rowTip[ri])}"><strong>${r}</strong><span>${rowSub[ri]}</span></div>`;
+      cells += `<div class="mm-row r${ri}" data-tip="${esc(rowTip[ri])}"><strong>${r} <span class="code">${["I", "D"][ri]}</span></strong><span>${rowSub[ri]}</span></div>`;
       cols.forEach((c, ci) => {
         const chips = MAP_CHIPS.map((ch, i) => ({ ...ch, i })).filter((ch) => ch.col === ci && ch.row === ri);
-        cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}" data-tip="${esc(rowTip[ri])}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""} Click for the source.`)}">
-            <span class="mm-case">${s.case_no} ${esc(s.invader_short)}${ch.clock ? ' <span class="clock" title="also tests time">⏱</span>' : ""}</span>
+        cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}" data-tip="${esc(rowTip[ri])}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · Hi Knowledge code ${ch.code} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""}${ch.hik ? " " + ch.hik : ""} Click for the source.`)}">
+            <span class="mm-case">${s.case_no} ${esc(s.invader_short)}${ch.clock ? ' <span class="clock" title="also tests time">⏱</span>' : ""} <span class="code">${ch.code}</span></span>
             <span class="mm-res ${ch.res}">${ch.resLabel}</span></button>`; }).join("")
-          : `<p class="mm-empty" data-tip="${esc(emptyTip)}"><span class="mm-long">Not tested by these three studies.<br><small>Would an invader suffer less from enemies than it did at home?</small></span><span class="mm-short">Not tested here</span></p>`}</div>`;
+          : `<p class="mm-empty" data-tip="${esc(emptyTip)}"><span class="mm-long">Not tested by these three studies.<br><small>Code HAD: 26 studies in the Hi Knowledge sheet test it.</small></span><span class="mm-short">Not tested here · HAD</span></p>`}</div>`;
       });
     });
     return `<div class="mm"><div class="mm-corner">Compared with…<br><small>(meaning)</small></div>
@@ -722,6 +722,8 @@
       <h1>How this was built</h1>
       <h2>1. Hypothesis</h2>
       <p>The enemy release hypothesis was chosen from the <a href="${esc(D.hypothesis.network_url)}" target="_blank" rel="noopener">Hi Knowledge invasion biology hypothesis network</a> (published as Enders et al. 2020) because its freshwater literature is large and its studies differ in both <em>measurement</em> and <em>meaning</em>. Its narrower versions follow the hierarchy-of-hypotheses approach (Heger & Jeschke 2014).</p>
+      <h2>Hi Knowledge expert annotations</h2>
+      <p>The network's <a href="${esc(D.hi_knowledge.url)}" target="_blank" rel="noopener">expert-annotated sheet for enemy release</a> (${D.hi_knowledge.rows_total} annotation rows, literature search up to ${esc(D.hi_knowledge.last_search)}) codes each study by sub-hypothesis: what is compared (HA = native vs invaded range, AN = aliens vs natives) and what is measured (I = infestation, D = damage, P = performance). We used these codes as the axes of the meaning map and coded our three cases the same way. Case 002 (Gendron et al. 2012) is in the sheet as ANI, Supported, which matches our own reading. Cases 001 and 003 were published after the sheet's last search. Two things the scheme has no code for appear in our cases: release changing over time (002) and invasion age within the invaded range (001). See the <a href="#/lab">Data lab</a>, section 4.</p>
       <h2>2. Study selection</h2>
       <p>Three freshwater studies were chosen to differ on each H-O-C-E dimension: comparison baseline (home range, native neighbours, harm), measures (richness, abundance, prevalence, mortality, resistance), context (Irish rivers, St. Lawrence-Great Lakes, Burgundy rivers; fish vs crustacean hosts) and verdict (supports, supports-but-fading, partly supports).</p>
       <h2>3. Extraction</h2>
@@ -733,6 +735,7 @@
       <p>A difference counts as <em>measurement</em> when studies test the same claim with different variables or methods. It counts as <em>meaning</em> when the claim itself changes: a different comparison baseline, a claim about harm rather than enemy numbers, or an added claim about duration.</p>
       <h2>Publications</h2>
       <ol class="refs">${Object.values(D.sources).map((s) => `<li>${esc(s.citation)} <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.doi)}</a> <span class="pill">${esc(s.access.split(" (")[0])}</span></li>`).join("")}
+        <li>Hi Knowledge: expert-annotated sheet for the enemy release hypothesis (Hi-K_Enemy_release.xlsx). <a href="${esc(D.hi_knowledge.url)}" target="_blank" rel="noopener">v2020.hi-knowledge.org</a></li>
         <li>Hi Knowledge: Invasion Biology hypothesis network. <a href="${esc(D.hypothesis.network_url)}" target="_blank" rel="noopener">v2020.hi-knowledge.org/invasion-biology</a></li>
         <li>Enders, M. et al. (2020). A conceptual map of invasion biology: integrating hypotheses into a consensus network. Global Ecology and Biogeography 29, 978-991. <a href="https://doi.org/10.1111/geb.13082" target="_blank" rel="noopener">10.1111/geb.13082</a></li>
         <li>Heger, T. & Jeschke, J.M. (2014). The enemy release hypothesis as a hierarchy of hypotheses. Oikos 123, 741-750.</li>
@@ -834,6 +837,39 @@
       <div class="foot"><span>Source: ${esc(D.sources[study(studyId).source].short)} ${srcBtn(studyId, ref)}</span>${csv || ""}</div></div>`;
   }
 
+  function hikSection() {
+    const K = D.hypothesis && D.hi_knowledge;
+    if (!K) return "";
+    const H = D.hi_knowledge;
+    const max = Math.max(...H.by_code.map((r) => r.Supported + r.Questioned + r.Undecided));
+    const col = { Supported: "#2f6b3a", Undecided: "#cbb37a", Questioned: "#b8442f" };
+    const stack = H.by_code.map((r) => {
+      const tot = r.Supported + r.Questioned + r.Undecided;
+      const seg = ["Supported", "Undecided", "Questioned"].map((k) => `<span style="width:${(r[k] / max) * 100}%;background:${col[k]}" title="${k}: ${r[k]}">${r[k] >= 5 ? r[k] : ""}</span>`).join("");
+      return `<div class="stack-row"><span class="stack-label"><span class="code">${r.code}</span> ${esc(r.label)}</span><div class="sbar">${seg}</div><span class="stack-n">${tot}</span></div>`;
+    }).join("");
+    return `<section class="section"><h2>4 · Hi Knowledge expert annotations</h2>
+      <p style="color:var(--ink-2);max-width:780px">The <a href="${esc(H.url)}" target="_blank" rel="noopener">expert-annotated sheet</a> for enemy release from the Hi Knowledge network: ${H.rows_total} annotation rows from a Web of Science search (last search ${esc(H.last_search)}). Each row codes one study by sub-hypothesis, verdict, taxon, continent and habitat. The codes match the axes of the meaning map: <span class="code">HA</span>/<span class="code">AN</span> = what is compared, <span class="code">I</span>/<span class="code">D</span>/<span class="code">P</span> = what is measured.</p>
+      <div class="lab-grid">
+        <div class="chart"><h3>Code legend</h3><p class="sub">Sub-hypothesis code = comparison + indicator, e.g. ANI = aliens vs natives, measured by infestation.</p>
+          <table class="tbl"><tbody>${H.legend.map((l) => `<tr><td><span class="code">${esc(l.code)}</span></td><td>${esc(l.meaning)}</td></tr>`).join("")}</tbody></table></div>
+        <div class="chart"><h3>Our three cases, coded</h3><p class="sub">Only Gendron et al. 2012 is in the sheet; the other two were published after its last search (${esc(H.last_search)}).</p>
+          <table class="tbl"><thead><tr><th>Case</th><th>Code</th><th>In sheet?</th><th>Verdict</th></tr></thead><tbody>
+          ${H.our_cases.map((c) => { const st = study(c.study); return `<tr><td><span class="dot" style="background:${COLORS[st.id]}"></span> ${st.case_no} ${esc(st.invader_short)}</td><td><span class="code">${esc(c.code)}</span></td><td>${c.in_sheet ? `Yes: ${esc(c.sheet_verdict)}` : "No (newer)"}</td><td>${esc(c.our_verdict)}<br><small style="color:var(--ink-3)">${esc(c.note)}</small></td></tr>`; }).join("")}
+          </tbody></table></div>
+        <div class="chart wide"><h3>Verdicts in the sheet for the four meaning-map codes</h3>
+          <p class="sub">Annotation rows per code, all habitats (suffixes g/s merged). <span class="legend-inline" style="display:inline-flex"><span><i style="background:${col.Supported}"></i>Supported</span><span><i style="background:${col.Undecided}"></i>Undecided</span><span><i style="background:${col.Questioned}"></i>Questioned</span></span></p>
+          <div class="stacks">${stack}</div>
+          <div class="foot"><span>${esc(H.by_code_note)} Source: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.file)}</a></span>${csvLink("hi_knowledge_by_code", [["code", "label", "supported", "questioned", "undecided"], ...H.by_code.map((r) => [r.code, r.label, r.Supported, r.Questioned, r.Undecided])])}</div></div>
+        <div class="chart wide"><h3>The 19 freshwater rows in the sheet</h3>
+          <p class="sub">Freshwater studies are only ${H.rows_freshwater} of ${H.rows_total} annotation rows. Our case 002 is highlighted.</p>
+          <div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Study</th><th>Code</th><th>Verdict</th><th>Species</th></tr></thead><tbody>
+          ${H.freshwater.map((r) => `<tr${/Gendron/.test(r.authors) ? ' class="hl"' : ""}><td data-label="Study">${esc(r.authors.split(",")[0].split(" ")[0])} et al. ${r.year}<br><small style="color:var(--ink-3)">${esc(r.title)}</small></td><td data-label="Code"><span class="code">${esc(r.code)}</span></td><td data-label="Verdict">${esc(r.verdict)}</td><td data-label="Species"><em>${esc(r.species)}</em></td></tr>`).join("")}
+          </tbody></table></div>
+          <div class="foot"><span>Source: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.file)}</a>, sheet "Relevant papers".</span><a class="dl" href="data/hi-knowledge-freshwater.csv" download>CSV ↓</a></div></div>
+      </div></section>`;
+  }
+
   function renderLab() {
     const L = D.datalab;
     const gser = (block) => block.series.map((s) => ({ ...s, color: s.invader ? COLORS.goby : s.name === "Logperch" ? "#b9ae95" : "#d8cdb3" }));
@@ -873,9 +909,10 @@
             <div class="foot"><span>Source: ${esc(D.sources.galipaud2017.short)} ${srcBtn("amphipod", { loc: "3. Results; Fig. 2; Fig. 4; Table 1", page: "Fig. 2, Fig. 4, Table 1", anchor: "#fig4" })}</span></div></div>
         </div></section>
 
-      <section class="section panel"><h2>4 · Data and reproducibility</h2>
-        <p>All extracted values, source locations and H-O-C-E statements are in one file. The charts on this page are drawn from its <code>datalab</code> block.</p>
-        <p><a class="btn" href="data/studies.json" download>Download studies.json</a> <a class="btn ghost" href="#/method">Extraction method</a></p></section>`;
+      ${hikSection()}
+      <section class="section panel"><h2>5 · Data and reproducibility</h2>
+        <p>All extracted values, source locations and H-O-C-E statements are in one file. The charts on this page are drawn from its <code>datalab</code> and <code>hi_knowledge</code> blocks. The 19 freshwater rows of the Hi Knowledge sheet are also saved as CSV.</p>
+        <p><a class="btn" href="data/studies.json" download>Download studies.json</a> <a class="btn ghost" href="data/hi-knowledge-freshwater.csv" download>Hi Knowledge freshwater rows (CSV)</a> <a class="btn ghost" href="#/method">Extraction method</a></p></section>`;
   }
 
   /* ---------- boot ---------- */

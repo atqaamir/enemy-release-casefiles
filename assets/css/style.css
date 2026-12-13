@@ -401,3 +401,12 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 .key-item strong { color: var(--ink); font-size: .92rem; font-weight: 600; }
 @media (max-width: 900px) { .case-key { grid-template-columns: 1fr; } }
 .stamp { cursor: help; }
+.code { white-space: nowrap; display: inline-block; font: 500 .68rem var(--type); letter-spacing: .04em; color: var(--ink-2); background: #ece4d2; border-radius: 4px; padding: 0 .35rem; vertical-align: 1px; }
+.mm-row .code { background: #c5e2d7; color: #1d4a3e; }
+.stacks { display: grid; gap: .55rem; margin-top: .4rem; }
+.stack-row { display: grid; grid-template-columns: 15rem 1fr 2.5rem; gap: .6rem; align-items: center; font-size: .86rem; }
+.sbar { display: flex; height: 24px; border-radius: 4px; overflow: hidden; background: #f3ecdc; }
+.sbar span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .72rem; font-weight: 600; }
+.stack-n { text-align: right; font-weight: 600; }
+.tbl tr.hl td { background: #fbe9e2; }
+@media (max-width: 700px) { .stack-row { grid-template-columns: 1fr; gap: .25rem; } .stack-n { text-align: left; } }

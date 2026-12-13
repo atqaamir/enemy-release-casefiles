@@ -1123,5 +1123,285 @@
         }
       ]
     }
+  },
+  "hi_knowledge": {
+    "file": "Hi-K_Enemy_release.xlsx",
+    "url": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Enemy_release.xlsx",
+    "summary": "Expert-annotated sheet for the enemy release hypothesis: 248 annotation rows from the Web of Science literature search (last search 16 Nov 2016). Each row codes a study by sub-hypothesis, comparison, indicator, verdict, taxon, continent and habitat.",
+    "rows_total": 248,
+    "rows_freshwater": 19,
+    "last_search": "16 November 2016",
+    "verdict_total": {
+      "Supported": 105,
+      "Questioned": 101,
+      "Undecided": 42
+    },
+    "legend": [
+      {
+        "code": "HA",
+        "meaning": "Home vs. away: aliens in their native vs. invaded range (biogeographic)",
+        "part": "comparison"
+      },
+      {
+        "code": "AN",
+        "meaning": "Aliens vs. natives in the invaded range (community)",
+        "part": "comparison"
+      },
+      {
+        "code": "INi",
+        "meaning": "Invasive vs. non-invasive aliens",
+        "part": "comparison"
+      },
+      {
+        "code": "I",
+        "meaning": "Indicator: infestation (enemy numbers, parasite loads)",
+        "part": "indicator"
+      },
+      {
+        "code": "D",
+        "meaning": "Indicator: damage caused by enemies",
+        "part": "indicator"
+      },
+      {
+        "code": "P",
+        "meaning": "Indicator: performance of the alien (growth, survival, condition)",
+        "part": "indicator"
+      },
+      {
+        "code": "g / s",
+        "meaning": "Suffix: release from generalist / specialist enemies",
+        "part": "suffix"
+      }
+    ],
+    "by_code": [
+      {
+        "code": "HAI",
+        "label": "Fewer enemies than at home",
+        "Supported": 25,
+        "Questioned": 10,
+        "Undecided": 7
+      },
+      {
+        "code": "HAD",
+        "label": "Less damage than at home",
+        "Supported": 17,
+        "Questioned": 6,
+        "Undecided": 3
+      },
+      {
+        "code": "ANI",
+        "label": "Fewer enemies than natives",
+        "Supported": 24,
+        "Questioned": 20,
+        "Undecided": 12
+      },
+      {
+        "code": "AND",
+        "label": "Less damage than natives",
+        "Supported": 25,
+        "Questioned": 19,
+        "Undecided": 8
+      }
+    ],
+    "by_code_note": "Counts for the four codes on the meaning map, suffixes g/s merged. Derived from the 'Relevant papers' sheet.",
+    "our_cases": [
+      {
+        "study": "dace",
+        "code": "HAI",
+        "in_sheet": false,
+        "sheet_verdict": null,
+        "our_verdict": "Supported",
+        "note": "Published 2020, after the sheet's last search. Coded by us; the core-vs-front comparison (invasion age) has no code in the scheme."
+      },
+      {
+        "study": "goby",
+        "code": "ANI",
+        "in_sheet": true,
+        "sheet_verdict": "Supported",
+        "our_verdict": "Supported, but fading",
+        "note": "Listed in the sheet as ANI, Supported: same verdict as ours for the community comparison. The 1994 vs 2009 result (release fading over time) has no code in the scheme."
+      },
+      {
+        "study": "amphipod",
+        "code": "ANI + AND",
+        "in_sheet": false,
+        "sheet_verdict": null,
+        "our_verdict": "ANI: not supported; AND: partly supported",
+        "note": "Published 2017, after the sheet's last search. Coded by us: infection rate fits ANI, parasite-induced mortality fits AND (damage) as the closest indicator."
+      }
+    ],
+    "freshwater": [
+      {
+        "authors": "Genner MJ, Michel E and Todd JA",
+        "year": 2008,
+        "title": "Resistance of an invasive gastropod to an indigenous trematode parasite in Lake Malawi",
+        "journal": "Biological Invasions 10: 41-49",
+        "code": "ANI",
+        "verdict": "Supported",
+        "species": "Melanoides tuberculata"
+      },
+      {
+        "authors": "Kvach, Y. and Stepien, C. A.",
+        "year": 2008,
+        "title": "Metazoan parasites of introduced round and tubenose gobies in the Great Lakes: Support for the \"Enemy Release Hypothesis\"",
+        "journal": "Journal of Great Lakes Research 34: 23-35",
+        "code": "HAI",
+        "verdict": "Supported",
+        "species": "Apollonia melanostoma, Proterorhinus semilunaris"
+      },
+      {
+        "authors": "Roche, D. G., Leung, B., Mendoza Franco, E. F. and Torchin, M. E.",
+        "year": 2010,
+        "title": "Higher parasite richness, abundance and impact in native versus introduced cichlid fishes",
+        "journal": "International Journal for Parasitology 40: 1525-1530",
+        "code": "ANI",
+        "verdict": "Supported",
+        "species": "Oreochromis niloticus (inv), Vieja maculicauda"
+      },
+      {
+        "authors": "Roche, D. G., Leung, B., Mendoza Franco, E. F. and Torchin, M. E.",
+        "year": 2010,
+        "title": "Higher parasite richness, abundance and impact in native versus introduced cichlid fishes",
+        "journal": "International Journal for Parasitology 40: 1525-1530",
+        "code": "P AN",
+        "verdict": "Supported",
+        "species": "Oreochromis niloticus (inv), Vieja maculicauda"
+      },
+      {
+        "authors": "Slothouber Galbreath JGM, Smith JE, Becnel JJ, Butlin RK and Dunn AM",
+        "year": 2010,
+        "title": "Reduction in post-invasion genetic diversity in Crangonyx pseudogracilis (Amphipoda: Crustacea): a genetic bottleneck or the work of hitchhiking vertically transmitted microparasites?",
+        "journal": "Biological Invasions 12: 191-209",
+        "code": "HAI",
+        "verdict": "Questioned",
+        "species": "Crangonyx pseudogracilis"
+      },
+      {
+        "authors": "Bassett, I. E., Paynter, Q. and Beggs, J. R.",
+        "year": 2012,
+        "title": "Invertebrate community composition differs between invasive herb alligator weed and native sedges",
+        "journal": "Acta Oecologica 41: 65-73",
+        "code": "ANI",
+        "verdict": "Questioned",
+        "species": "Alternanthera philoxeroides and two native sedges"
+      },
+      {
+        "authors": "Bassett, I. E., Paynter, Q. and Beggs, J. R.",
+        "year": 2012,
+        "title": "Invertebrate community composition differs between invasive herb alligator weed and native sedges",
+        "journal": "Acta Oecologica 41: 65-73",
+        "code": "ANIg",
+        "verdict": "Questioned",
+        "species": "Alternanthera philoxeroides and two native sedges"
+      },
+      {
+        "authors": "Bassett, I. E., Paynter, Q. and Beggs, J. R.",
+        "year": 2012,
+        "title": "Invertebrate community composition differs between invasive herb alligator weed and native sedges",
+        "journal": "Acta Oecologica 41: 65-73",
+        "code": "ANIs",
+        "verdict": "Questioned",
+        "species": "Alternanthera philoxeroides and two native sedges"
+      },
+      {
+        "authors": "Gendron, A. D., Marcogliese, D. J. and Thomas, M.",
+        "year": 2012,
+        "title": "Invasive species are less parasitized than native competitors, but for how long? The case of the round goby in the Great Lakes-St. Lawrence Basin",
+        "journal": "Biological Invasions 14: 367-384",
+        "code": "ANI",
+        "verdict": "Supported",
+        "species": "Neogobius melanostomus (inv), Percina caprodes, Notropis hudsonius"
+      },
+      {
+        "authors": "Lacerda, A. C. F., Takemoto, R. M., Poulin, R. and Pavanelli, G. C.",
+        "year": 2013,
+        "title": "Parasites of the fish Cichla piquiti (Cichlidae) in native and invaded Brazilian basins: release not from the enemy, but from its effects",
+        "journal": "Parasitology Research 112: 279-88",
+        "code": "ANI",
+        "verdict": "Undecided",
+        "species": "Cichla piquiti (inv), Hoplias malabricus, Raphiodon vulpinus"
+      },
+      {
+        "authors": "Lacerda, A. C. F., Takemoto, R. M., Poulin, R. and Pavanelli, G. C.",
+        "year": 2013,
+        "title": "Parasites of the fish Cichla piquiti (Cichlidae) in native and invaded Brazilian basins: release not from the enemy, but from its effects",
+        "journal": "Parasitology Research 112: 279-88",
+        "code": "HAI",
+        "verdict": "Questioned",
+        "species": "Cichla piquiti"
+      },
+      {
+        "authors": "Lacerda, A. C. F., Takemoto, R. M., Poulin, R. and Pavanelli, G. C.",
+        "year": 2013,
+        "title": "Parasites of the fish Cichla piquiti (Cichlidae) in native and invaded Brazilian basins: release not from the enemy, but from its effects",
+        "journal": "Parasitology Research 112: 279-88",
+        "code": "P HA",
+        "verdict": "Supported",
+        "species": "Cichla piquiti"
+      },
+      {
+        "authors": "Kvach, Y. et al.",
+        "year": 2014,
+        "title": "Parasitization of invasive gobiids in the eastern part of the Central trans-European corridor of invasion of Ponto-Caspian hydrobionts",
+        "journal": "Parasitology Research 113(5): 1605-1624",
+        "code": "HAI",
+        "verdict": "Undecided",
+        "species": "Four invasive gobies"
+      },
+      {
+        "authors": "Arundell, K., Dunn, A., Alexander, J., Shearman, R., Archer, N. and Ironside, J. E.",
+        "year": 2015,
+        "title": "Enemy release and genetic founder effects in invasive killer shrimp populations of Great Britain",
+        "journal": "Biological Invasions 17(5): 1439-1451",
+        "code": "HAI",
+        "verdict": "Supported",
+        "species": "Dikerogammarus villosus"
+      },
+      {
+        "authors": "Kvach, Y., Boldyrev, V., Lohner, R. and Stepien, C. A.",
+        "year": 2015,
+        "title": "The parasite community of gobiid fishes (Actinopterygii: Gobiidae) from the Lower Volga River region",
+        "journal": "Biologia 70(7): 948-957",
+        "code": "ANI",
+        "verdict": "Undecided",
+        "species": "Neogobius fluviatilis and three natives"
+      },
+      {
+        "authors": "Sanchez, M. I., Coccia, C., Valdecasas, A. G., Boyero, L. and Green, A. J.",
+        "year": 2015,
+        "title": "Parasitism by water mites in native and exotic Corixidae: Are mites limiting the invasion of the water boatman Trichocorixa verticalis?",
+        "journal": "Journal of Insect Conservation 19(3): 433-447",
+        "code": "ANI",
+        "verdict": "Questioned",
+        "species": "Trichocorixa verticalis and two natives"
+      },
+      {
+        "authors": "Sheath, D. J., Williams, C. F., Reading, A. J. and Britton, J. R.",
+        "year": 2015,
+        "title": "Parasites of non-native freshwater fishes introduced into England and Wales suggest enemy release and parasite acquisition",
+        "journal": "Biological Invasions 17(8): 2235-2246",
+        "code": "HAI",
+        "verdict": "Supported",
+        "species": "Seven non-native fishes"
+      },
+      {
+        "authors": "Firmat, C., Alibert, P., Mutin, G., Losseau, M., Pariselle, A. and Sasal, P.",
+        "year": 2016,
+        "title": "A case of complete loss of gill parasites in the invasive cichlid Oreochromis mossambicus",
+        "journal": "Parasitology Research 115(9): 3657-3661",
+        "code": "HAI",
+        "verdict": "Supported",
+        "species": "Oreochromis mossambicus"
+      },
+      {
+        "authors": "Pettersen, R. A., Ostbye, K., Holmen, J., Vollestad, L. A. and Mo, T. A.",
+        "year": 2016,
+        "title": "Gyrodactylus spp. diversity in native and introduced minnow (Phoxinus phoxinus) populations: no support for \"the enemy release\" hypothesis",
+        "journal": "Parasites & Vectors 9",
+        "code": "HAI",
+        "verdict": "Undecided",
+        "species": "Phoxinus phoxinus"
+      }
+    ]
   }
 }
