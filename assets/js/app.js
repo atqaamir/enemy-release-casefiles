@@ -737,7 +737,7 @@
         <li>Enders, M. et al. (2020). A conceptual map of invasion biology: integrating hypotheses into a consensus network. Global Ecology and Biogeography 29, 978-991. <a href="https://doi.org/10.1111/geb.13082" target="_blank" rel="noopener">10.1111/geb.13082</a></li>
         <li>Heger, T. & Jeschke, J.M. (2014). The enemy release hypothesis as a hierarchy of hypotheses. Oikos 123, 741-750.</li>
         <li>Heger, T. et al. (2024). Hypothesis Description: Enemy Release Hypothesis. Research Ideas and Outcomes 10, e107393. <a href="https://doi.org/10.3897/rio.10.e107393" target="_blank" rel="noopener">10.3897/rio.10.e107393</a></li></ol>
-      <p><a href="https://github.com/atqaamir/enemy-release-casefiles#readme" target="_blank" rel="noopener">See the repository README for the full methodology and the disclosure of AI-assisted tools ↗</a></p>
+      <p>See the repository <a href="https://github.com/atqaamir/enemy-release-casefiles#readme" target="_blank" rel="noopener">README</a> for the full methodology and the disclosure of AI-assisted tools.</p>
     </article>`;
   }
 
