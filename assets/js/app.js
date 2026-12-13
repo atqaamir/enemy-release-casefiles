@@ -134,7 +134,7 @@
           <p class="lede">Some animals and plants moved to new places by people take over. One popular explanation, the <strong>enemy release hypothesis</strong>, says they succeed because they left their parasites and predators behind. Three studies of rivers and lakes tested this idea. They use the same name but compare against different things, measure different things and reach different verdicts. This overview puts them side by side; each case file tells the full story.</p>
           <div class="hero-actions">
             <a class="btn" href="#/briefing">New to this? 2-minute briefing</a>
-            <a class="btn ghost" href="#map-section">Jump to the meaning map</a>
+            <a class="btn ghost" href="#sankey-section">Jump to the comparison</a>
           </div>
         </div>
         <div class="hypo-card">
@@ -169,12 +169,36 @@
         <div class="matrix" id="matrix"></div>
       </section>
 
+      <section class="section panel" id="sankey-section" aria-labelledby="sankey-h">
+        <div class="section-head"><div><p class="kicker">Same name, three meanings</p><h2 id="sankey-h">Trace each study from comparison to verdict</h2></div>
+          <p>Follow a study's path. The second column is about <em>meaning</em> (what is compared); the third is about <em>measurement</em> (what is counted).</p></div>
+        <div class="sankey-desktop sankey-wrap">
+          <div class="sankey-cols">
+            <span><b>The study</b>case file</span>
+            <span><b>Compared against</b><span class="tag meaning">Meaning</span></span>
+            <span><b>What was measured</b><span class="tag measurement">Measurement</span></span>
+            <span><b>Verdict</b>evidence</span>
+          </div>
+          <svg id="sankey" viewBox="0 0 1000 400" role="img" aria-labelledby="sankey-title sankey-desc">
+            <title id="sankey-title">Flow of three studies through comparison baseline and measurement to verdict</title>
+            <desc id="sankey-desc">Dace: compared with itself at home and over time, measured parasite kinds and infection rate, verdict supports. Round goby: compared with native neighbours and over time, measured parasite kinds, parasites per host and infection rate, verdict supports but fading. Amphipods: compared with native neighbours, measured infection rate, parasites per host, and harm and resistance, verdict partly supports.</desc>
+          </svg>
+          <div class="sankey-legend">
+            <span>Highlight:</span>
+            ${D.studies.map((s) => `<button aria-pressed="false" data-hl="${s.id}"><span class="dot" style="background:${COLORS[s.id]}"></span>${s.case_no} ${esc(s.invader_short)}</button>`).join("")}
+          </div>
+          <p class="sankey-note">Band width carries no quantity here: all bands are equal. Follow the paths, not the thickness. Click a box for a definition, a band for its source.</p>
+          <div class="sankey-info" id="sankey-info" aria-live="polite">Hover or tap a study to trace its path.</div>
+        </div>
+        <div class="sankey-mobile">${D.studies.map(mobilePath).join("")}</div>
+      </section>
+
       <section class="section panel" id="map-section" aria-labelledby="map-h">
-        <div class="section-head"><div><p class="kicker">Same name, different questions</p><h2 id="map-h">The meaning map</h2></div>
+        <div class="section-head"><div><p class="kicker">The same picture, simplified</p><h2 id="map-h">The meaning map</h2></div>
           <p>Each study asks a slightly different version of “enemy release”. Columns: <em>who is the invader compared with?</em> Rows: <em>what does “release” mean?</em> Click a chip for details.</p></div>
         ${meaningMap()}
         <div class="sankey-info" id="map-info" aria-live="polite">Click a chip to see what that study measured and found. <span class="clock" aria-hidden="true">⏱</span> = the study also asks whether release lasts over time.</div>
-        <p class="sankey-note">Want the step-by-step flow from comparison to measurement? See the <a href="#/lab">flow view in the Data lab</a>.</p>
+        
       </section>
 
       <section class="section" aria-labelledby="diff-h">
@@ -212,6 +236,7 @@
 
     initLens("H");
     $$(".lens-tabs button").forEach((b) => b.addEventListener("click", () => initLens(b.dataset.lens)));
+    drawSankey();
     initMap();
     $$(".q").forEach((qel) => {
       const q = D.quiz[+qel.dataset.q];
@@ -304,39 +329,18 @@
       $("#map-info").innerHTML = `<strong>Case ${s.case_no} · ${esc(s.codename)}</strong><br>${esc(ch.text)} ${srcBtn(s.id, s.E.items[ch.ref])}<br><small>Measured: ${esc(meas)}.</small> <a href="#/case/${s.id}">Open case file →</a>`;
     }));
   }
-  function sankeySection() {
-    return `<section class="section panel" aria-labelledby="sankey-h">
-        <div class="section-head"><div><h2 id="sankey-h">5 · Flow view: from comparison to measurement</h2></div>
-          <p>Each band is one study's path. Column 2 is about <em>meaning</em> (what is compared); column 3 is about <em>measurement</em> (what is counted).</p></div>
-        <div class="sankey-desktop sankey-wrap">
-          <div class="sankey-cols" style="grid-template-columns:1fr 1fr 1fr">
-            <span><b>The study</b>case file</span>
-            <span><b>Compared against</b><span class="tag meaning">Meaning</span></span>
-            <span><b>What was measured</b><span class="tag measurement">Measurement</span></span>
-          </div>
-          <svg id="sankey" viewBox="0 0 760 400" role="img" aria-labelledby="sankey-title sankey-desc">
-            <title id="sankey-title">Flow of three studies from comparison baseline to measured variables</title>
-            <desc id="sankey-desc">Dace: compared with itself at home and over time; measured parasite kinds and infection rate. Round goby: compared with itself over time and with native neighbours; measured parasite kinds, parasites per host and infection rate. Amphipods: compared with native neighbours; measured infection rate, parasites per host, and harm and resistance.</desc>
-          </svg>
-          <div class="sankey-legend"><span>Highlight:</span>
-            ${D.studies.map((s) => `<button aria-pressed="false" data-hl="${s.id}"><span class="dot" style="background:${COLORS[s.id]}"></span>${s.case_no} ${esc(s.invader_short)}</button>`).join("")}</div>
-          <p class="sankey-note">Band width carries no quantity: all bands are equal. Click a box for a definition, a band for its source.</p>
-          <div class="sankey-info" id="sankey-info" aria-live="polite">Hover or tap a study to trace its path.</div>
-        </div>
-        <div class="sankey-mobile">${D.studies.map(mobilePath).join("")}</div>
-      </section>`;
-  }
-
   /* ---------- SANKEY ---------- */
   function drawSankey() {
     const svg = $("#sankey");
     if (!svg) return;
     const NS = "http://www.w3.org/2000/svg";
-    const X = [10, 280, 550], W = 200, H = 46;
+    const X = [10, 270, 530, 790], W = 200, H = 46;
     const nodes = {};
     D.studies.forEach((s, i) => (nodes[s.id] = { x: X[0], y: 40 + i * 120, label: `${s.case_no} ${s.invader_short}`, study: s.id, def: s.one_liner }));
-    ["home", "time", "neigh"].forEach((k, i) => (nodes[k] = { x: X[1], y: 40 + i * 120, ...MID_NODES[k] }));
-    ["kinds", "rate", "load", "harm"].forEach((k, i) => (nodes[k] = { x: X[2], y: 15 + i * 98, ...MID_NODES[k] }));
+    ["home", "neigh", "time"].forEach((k, i) => (nodes[k] = { x: X[1], y: 40 + i * 120, ...MID_NODES[k] }));
+    ["kinds", "load", "rate", "harm"].forEach((k, i) => (nodes[k] = { x: X[2], y: 15 + i * 98, ...MID_NODES[k] }));
+    const vlabel = { supports: "Supports", supports_fading: "Supports, but fading", partial: "Partly supports" };
+    ["supports", "supports_fading", "partial"].forEach((k, i) => (nodes["v_" + k] = { x: X[3], y: 40 + i * 120, label: vlabel[k], verdict: k, def: "" }));
     const links = [];
     const off = { dace: -9, goby: 0, amphipod: 9 };
     D.studies.forEach((s) => {
@@ -344,6 +348,7 @@
       const meas = [...new Set(SANKEY_PATHS[s.id].map((p) => p[1]))];
       mids.forEach((m) => links.push({ s: s.id, a: s.id, b: m }));
       SANKEY_PATHS[s.id].forEach(([m, me]) => links.push({ s: s.id, a: m, b: me, meas: me }));
+      meas.forEach((me) => links.push({ s: s.id, a: me, b: "v_" + s.verdict, meas: me }));
     });
     const g = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
     const lg = g("g", {}), ng = g("g", {});
@@ -373,6 +378,7 @@
         if (n.study) highlight(n.study);
         const box = $("#sankey-info");
         if (n.study) box.innerHTML = `<strong>Case ${study(n.study).case_no}:</strong> ${esc(n.def)} <a href="#/case/${n.study}">Open case file →</a>`;
+        else if (n.verdict) box.innerHTML = `<strong>${esc(n.label)}:</strong> ${D.studies.filter((s) => s.verdict === n.verdict).map((s) => esc(s.E.plain)).join(" ")}`;
         else box.innerHTML = `<strong>${esc(n.label)}:</strong> ${esc(n.def)}${n.term ? ` <span class="pill">${esc(n.term)}</span>` : ""}`;
       };
       grp.addEventListener("click", info);
@@ -815,11 +821,9 @@
             <div class="foot"><span>Source: ${esc(D.sources.galipaud2017.short)} ${srcBtn("amphipod", { loc: "3. Results; Fig. 2; Fig. 4; Table 1", page: "Fig. 2, Fig. 4, Table 1", anchor: "#fig4" })}</span></div></div>
         </div></section>
 
-      ${sankeySection()}
-      <section class="section panel"><h2>6 · Data and reproducibility</h2>
+      <section class="section panel"><h2>4 · Data and reproducibility</h2>
         <p>All extracted values, source locations and H-O-C-E statements are in one file. The charts on this page are drawn from its <code>datalab</code> block.</p>
         <p><a class="btn" href="data/studies.json" download>Download studies.json</a> <a class="btn ghost" href="#/method">Extraction method</a></p></section>`;
-    drawSankey();
   }
 
   /* ---------- boot ---------- */
