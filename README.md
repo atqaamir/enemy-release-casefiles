@@ -37,7 +37,7 @@ Every statement carries a **§ source button** giving the section and page, tabl
 
 ## The hypothesis and the three publications
 
-**Hypothesis.** Enemy release (ER), from the invasion-biology hypothesis network (Hi Knowledge; Enders et al. 2020, Table 1): *"The absence of enemies in the exotic range is a cause of invasion success."* Narrower versions follow the hierarchy-of-hypotheses approach (Heger & Jeschke 2014).
+**Hypothesis.** Enemy release (ER), from the [Hi Knowledge invasion biology hypothesis network](https://v2020.hi-knowledge.org/invasion-biology/). Definition as published in Enders et al. 2020, Table 1: *"The absence of enemies in the exotic range is a cause of invasion success."* Narrower versions follow the hierarchy-of-hypotheses approach (Heger & Jeschke 2014).
 
 | Case | Publication | Invader, system | Compared against | Verdict |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ Every statement carries a **§ source button** giving the section and page, tabl
 | 002 | Gendron, A.D., Marcogliese, D.J. & Thomas, M. (2012). Invasive species are less parasitized than native competitors, but for how long? The case of the round goby in the Great Lakes-St. Lawrence Basin. *Biological Invasions* 14, 367-384. [doi:10.1007/s10530-011-0083-y](https://doi.org/10.1007/s10530-011-0083-y) | Round goby, St. Lawrence River and Lake St. Clair | Native competitors in the same place; 1994 vs 2009 | Supports, but fading |
 | 003 | Galipaud, M., Bollache, L. & Lagrue, C. (2017). Variations in infection levels and parasite-induced mortality among sympatric cryptic lineages of native amphipods and a congeneric invasive species: Are native hosts always losing? *International Journal for Parasitology: Parasites and Wildlife* 6(3), 439-447. [doi:10.1016/j.ijppaw.2017.04.005](https://doi.org/10.1016/j.ijppaw.2017.04.005) | *Gammarus roeseli*, Burgundy rivers | Hidden native lineages: infection *and* harm | Partly supports |
 
-Background references: Enders, M. et al. (2020) *Global Ecology and Biogeography* 29, 978-991 ([doi](https://doi.org/10.1111/geb.13082)); Heger, T. & Jeschke, J.M. (2014) *Oikos* 123, 741-750; Heger, T. et al. (2024) *Research Ideas and Outcomes* 10, e107393 ([doi](https://doi.org/10.3897/rio.10.e107393)).
+Background references: Hi Knowledge, Invasion Biology hypothesis network, https://v2020.hi-knowledge.org/invasion-biology/; Enders, M. et al. (2020) *Global Ecology and Biogeography* 29, 978-991 ([doi](https://doi.org/10.1111/geb.13082)); Heger, T. & Jeschke, J.M. (2014) *Oikos* 123, 741-750; Heger, T. et al. (2024) *Research Ideas and Outcomes* 10, e107393 ([doi](https://doi.org/10.3897/rio.10.e107393)).
 
 ## Methodology (summary)
 

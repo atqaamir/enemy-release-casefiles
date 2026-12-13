@@ -316,3 +316,43 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 .ref-item .case-no { font: .8rem var(--type); color: var(--c); }
 .ref-item p { margin: .3rem 0; }
 .ref-links { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; font-size: .86rem; }
+
+/* ---------- phone fixes ---------- */
+.mm-pre { display: none; }
+@media (max-width: 700px) {
+  .mm { display: flex; flex-direction: column; gap: .5rem; }
+  .mm-corner, .mm-row { display: none; }
+  .mm-pre { display: inline; }
+  .mm-head { font-size: .9rem; }
+  .mm-head.c0 { order: 1; } .mm-cell.c0.r0 { order: 2; } .mm-cell.c0.r1 { order: 3; }
+  .mm-head.c1 { order: 4; margin-top: .8rem; } .mm-cell.c1.r0 { order: 5; } .mm-cell.c1.r1 { order: 6; }
+  .mm-cell { min-height: 0; padding: .6rem; justify-content: flex-start; }
+  .mm-cell::before { content: attr(data-label); display: block; width: 100%; font: 600 .78rem var(--sans); color: #1d4a3e; background: #d9ece5; border-radius: 6px; padding: .3rem .55rem; }
+  .mm-chip { min-width: 0; flex: 1 1 100%; }
+  .mm-empty { text-align: left; }
+
+  .meter { padding-top: 5.6rem; }
+  .meter-pin span { font-size: .72rem; }
+  .meter-pin:nth-child(1) i { height: 66px; }
+  .meter-pin:nth-child(2) { top: 1.7rem; } .meter-pin:nth-child(2) i { height: 39px; }
+  .meter-pin:nth-child(3) { top: 3.4rem; } .meter-pin:nth-child(3) i { height: 12px; }
+  .meter-pin:nth-child(1) { transform: translateX(-80%); }
+
+  .tbl.stack thead { display: none; }
+  .tbl.stack, .tbl.stack tbody, .tbl.stack tr, .tbl.stack td { display: block; width: 100%; }
+  .tbl.stack tr { border-bottom: 2px solid var(--line); padding: .6rem 0; }
+  .tbl.stack td { border: 0; padding: .25rem 0; }
+  .tbl.stack td::before { content: attr(data-label); display: block; font: 500 .7rem var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+
+  .chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .chart-scroll svg { min-width: 480px; }
+  .chart.wide .chart-scroll svg { min-width: 760px; }
+  .chart-scroll::after { content: "← swipe →"; display: block; text-align: center; font-size: .72rem; color: var(--ink-3); position: sticky; left: 0; }
+}
+.lab-grid > *, .chart, .matrix > *, .cards > * { min-width: 0; }
+@media (max-width: 560px) {
+  .hoce, .subtree { grid-template-columns: 1fr; }
+  .method table { display: block; overflow-x: auto; }
+  .hypo-card small, .ref-item p { overflow-wrap: anywhere; }
+}
+.story, .method, .story *, .method * { min-width: 0; }

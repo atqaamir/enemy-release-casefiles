@@ -34,7 +34,9 @@
         "approach": "Temporal comparison"
       }
     ],
-    "sub_hypotheses_note": "Simplified from the hierarchy-of-hypotheses approach (Heger & Jeschke 2014, Oikos 123:741-750), which splits the broad ERH into narrower, testable versions. The four labels here are our own plain-language summary of the branches these three studies touch."
+    "sub_hypotheses_note": "Simplified from the hierarchy-of-hypotheses approach (Heger & Jeschke 2014, Oikos 123:741-750), which splits the broad ERH into narrower, testable versions. The four labels here are our own plain-language summary of the branches these three studies touch.",
+    "network_url": "https://v2020.hi-knowledge.org/invasion-biology/",
+    "network_name": "Hi Knowledge: Invasion Biology hypothesis network"
   },
   "glossary": {
     "helminth": "A parasitic worm: flukes (digeneans), tapeworms (cestodes), roundworms (nematodes) and thorny-headed worms (acanthocephalans).",

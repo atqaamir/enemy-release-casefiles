@@ -148,7 +148,7 @@
           <p class="kicker">What is being tested</p>
           <h2 class="hypo-name">The enemy release hypothesis</h2>
           <blockquote>“${esc(H.network_definition)}”</blockquote>
-          <small>Hypothesis “Enemy release (ER)” in the invasion-biology hypothesis network (Hi Knowledge): <a href="${esc(H.network_definition_url)}" target="_blank" rel="noopener">${esc(H.network_definition_source)}</a></small>
+          <small>Hypothesis “Enemy release (ER)” in the <a href="${esc(H.network_url)}" target="_blank" rel="noopener">Hi Knowledge invasion biology hypothesis network</a>. Definition as published in <a href="${esc(H.network_definition_url)}" target="_blank" rel="noopener">Enders et al. 2020</a> (Global Ecology and Biogeography 29:978-991, Table 1).</small>
         </div>
       </section>
 
@@ -227,7 +227,7 @@
           <span class="case-no">CASE ${s.case_no}</span>
           <p>${esc(src.citation)}</p>
           <p class="ref-links"><a href="https://doi.org/${esc(src.doi)}" target="_blank" rel="noopener">doi: ${esc(src.doi)} ↗</a> <span class="pill">${esc(src.access.split(" (")[0])}</span> <a href="#/case/${s.id}">Open case file →</a></p></div>`; }).join("")}</div>
-        <p class="sankey-note">Hypothesis definition: Enders et al. 2020, Global Ecology and Biogeography 29:978-991. Full method and background references: <a href="#/method">Method</a>.</p>
+        <p class="sankey-note">Hypothesis: <a href="${esc(D.hypothesis.network_url)}" target="_blank" rel="noopener">Hi Knowledge invasion biology hypothesis network</a>; definition from Enders et al. 2020, Global Ecology and Biogeography 29:978-991. Full method and background references: <a href="#/method">Method</a>.</p>
       </section>`;
 
     initLens("H");
@@ -299,17 +299,17 @@
     const emptyTip = "This version would compare how much enemies harm the invader at home vs. in its new range, e.g. survival of infected fish in both ranges. None of the three studies measured this.";
     let cells = "";
     rows.forEach((r, ri) => {
-      cells += `<div class="mm-row" data-tip="${esc(rowTip[ri])}"><strong>${r}</strong><span>${rowSub[ri]}</span></div>`;
+      cells += `<div class="mm-row r${ri}" data-tip="${esc(rowTip[ri])}"><strong>${r}</strong><span>${rowSub[ri]}</span></div>`;
       cols.forEach((c, ci) => {
         const chips = MAP_CHIPS.map((ch, i) => ({ ...ch, i })).filter((ch) => ch.col === ci && ch.row === ri);
-        cells += `<div class="mm-cell">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""} Click for the source.`)}">
+        cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""} Click for the source.`)}">
             <span class="mm-case">${s.case_no} ${esc(s.invader_short)}${ch.clock ? ' <span class="clock" title="also tests time">⏱</span>' : ""}</span>
             <span class="mm-res ${ch.res}">${ch.resLabel}</span></button>`; }).join("")
           : `<p class="mm-empty" data-tip="${esc(emptyTip)}">Not tested by these three studies.<br><small>Would an invader suffer less from enemies than it did at home?</small></p>`}</div>`;
       });
     });
     return `<div class="mm"><div class="mm-corner">Compared with…<br><small>(meaning)</small></div>
-      ${cols.map((c, i) => `<div class="mm-head" data-tip="${esc(colTip[i])}">${c}<span class="pill">${colTag[i]}</span></div>`).join("")}${cells}</div>`;
+      ${cols.map((c, i) => `<div class="mm-head c${i}" data-tip="${esc(colTip[i])}"><span class="mm-pre">Compared with </span>${c}<span class="pill">${colTag[i]}</span></div>`).join("")}${cells}</div>`;
   }
   function initMap() {
     const tip = $("#tip");
@@ -680,7 +680,7 @@
       <p class="kicker">Method & sources</p>
       <h1>How this was built</h1>
       <h2>1. Hypothesis</h2>
-      <p>The enemy release hypothesis was chosen from the invasion-biology hypothesis network (Hi Knowledge; Enders et al. 2020) because its freshwater literature is large and its studies differ in both <em>measurement</em> and <em>meaning</em>. Its narrower versions follow the hierarchy-of-hypotheses approach (Heger & Jeschke 2014).</p>
+      <p>The enemy release hypothesis was chosen from the <a href="${esc(D.hypothesis.network_url)}" target="_blank" rel="noopener">Hi Knowledge invasion biology hypothesis network</a> (published as Enders et al. 2020) because its freshwater literature is large and its studies differ in both <em>measurement</em> and <em>meaning</em>. Its narrower versions follow the hierarchy-of-hypotheses approach (Heger & Jeschke 2014).</p>
       <h2>2. Study selection</h2>
       <p>Three freshwater studies were chosen to differ on each H-O-C-E dimension: comparison baseline (home range, native neighbours, harm), measures (richness, abundance, prevalence, mortality, resistance), context (Irish rivers, St. Lawrence-Great Lakes, Burgundy rivers; fish vs crustacean hosts) and verdict (supports, supports-but-fading, partly supports).</p>
       <h2>3. Extraction</h2>
@@ -692,6 +692,7 @@
       <p>A difference counts as <em>measurement</em> when studies test the same claim with different variables or methods. It counts as <em>meaning</em> when the claim itself changes: a different comparison baseline, a claim about harm rather than enemy numbers, or an added claim about duration.</p>
       <h2>Publications</h2>
       <ol class="refs">${Object.values(D.sources).map((s) => `<li>${esc(s.citation)} <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.doi)}</a> <span class="pill">${esc(s.access.split(" (")[0])}</span></li>`).join("")}
+        <li>Hi Knowledge: Invasion Biology hypothesis network. <a href="${esc(D.hypothesis.network_url)}" target="_blank" rel="noopener">v2020.hi-knowledge.org/invasion-biology</a></li>
         <li>Enders, M. et al. (2020). A conceptual map of invasion biology: integrating hypotheses into a consensus network. Global Ecology and Biogeography 29, 978-991. <a href="https://doi.org/10.1111/geb.13082" target="_blank" rel="noopener">10.1111/geb.13082</a></li>
         <li>Heger, T. & Jeschke, J.M. (2014). The enemy release hypothesis as a hierarchy of hypotheses. Oikos 123, 741-750.</li>
         <li>Heger, T. et al. (2024). Hypothesis Description: Enemy Release Hypothesis. Research Ideas and Outcomes 10, e107393. <a href="https://doi.org/10.3897/rio.10.e107393" target="_blank" rel="noopener">10.3897/rio.10.e107393</a></li></ol>
@@ -788,7 +789,7 @@
     return `<a class="dl" download="${name}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(csv)}">CSV ↓</a>`;
   }
   function chartBox(title, sub, svg, studyId, ref, csv, wide) {
-    return `<div class="chart${wide ? " wide" : ""}"><h3>${title}</h3><p class="sub">${sub}</p>${svg}
+    return `<div class="chart${wide ? " wide" : ""}"><h3>${title}</h3><p class="sub">${sub}</p><div class="chart-scroll">${svg}</div>
       <div class="foot"><span>Source: ${esc(D.sources[study(studyId).source].short)} ${srcBtn(studyId, ref)}</span>${csv || ""}</div></div>`;
   }
 
@@ -803,8 +804,8 @@
       </section>
 
       <section class="section"><h2>1 · Study designs</h2>
-        <div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Case</th><th>Design</th><th>Hosts examined</th><th>Sites</th><th>Period</th><th>Statistics</th><th>Comparison data</th></tr></thead><tbody>
-          ${L.design.map((d) => { const s = study(d.study); return `<tr><td><span class="dot" style="background:${COLORS[s.id]}"></span> ${s.case_no} ${esc(s.invader_short)}<br>${srcBtn(s.id, d.ref)}</td><td>${esc(d.design)}</td><td>${esc(d.hosts)}</td><td>${esc(d.sites)}</td><td>${esc(d.period)}</td><td>${esc(d.stats)}</td><td>${esc(d.review)}</td></tr>`; }).join("")}
+        <div class="panel tbl-wrap"><table class="tbl stack"><thead><tr><th>Case</th><th>Design</th><th>Hosts examined</th><th>Sites</th><th>Period</th><th>Statistics</th><th>Comparison data</th></tr></thead><tbody>
+          ${L.design.map((d) => { const s = study(d.study); return `<tr><td data-label="Case"><span class="dot" style="background:${COLORS[s.id]}"></span> ${s.case_no} ${esc(s.invader_short)}<br>${srcBtn(s.id, d.ref)}</td><td data-label="Design">${esc(d.design)}</td><td data-label="Hosts examined">${esc(d.hosts)}</td><td data-label="Sites">${esc(d.sites)}</td><td data-label="Period">${esc(d.period)}</td><td data-label="Statistics">${esc(d.stats)}</td><td data-label="Comparison data">${esc(d.review)}</td></tr>`; }).join("")}
         </tbody></table></div></section>
 
       <section class="section"><h2>2 · Operationalization matrix</h2>
