@@ -400,3 +400,4 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 .key-item .case-no { font: .78rem var(--type); color: var(--c); }
 .key-item strong { color: var(--ink); font-size: .92rem; font-weight: 600; }
 @media (max-width: 900px) { .case-key { grid-template-columns: 1fr; } }
+.stamp { cursor: help; }

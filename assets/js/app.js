@@ -27,6 +27,11 @@
     rate: { label: "Infection rate", term: "prevalence", def: "Infection rate (prevalence): the percentage of animals carrying at least one parasite.", col: 2 },
     harm: { label: "Harm & resistance", term: "parasite-induced mortality", def: "Harm & resistance: whether parasites kill the host, and whether the host fights infection off after contact.", col: 2 }
   };
+  const STAMP_TIP = {
+    supports: "Case closed: the evidence answers the question. The results support the enemy release hypothesis.",
+    supports_fading: "Case reopened: supported at first, but later evidence shows the effect fading as the invader picks up local parasites.",
+    partial: "Case open: the evidence is mixed. Some predictions hold (less harm), others do not (infection rate), so the question is not settled."
+  };
   const VERDICT_POS = { supports: 86, supports_fading: 62, partial: 47 };
 
   let D = null;
@@ -117,6 +122,7 @@
     if (!e.target.closest(".nav-drop")) closeMenu();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".stamp, [data-tip], .term")) $("#tip").hidden = true; });
 
   /* ---------- routing ---------- */
   function route() {
@@ -472,7 +478,7 @@
                 <div><dt>Investigators</dt><dd>${esc(src.short)} · <a href="${esc(src.url)}" target="_blank" rel="noopener">paper ↗</a></dd></div>
               </dl>
             </div>
-            <div class="stamp ${s.verdict}" aria-label="Status: ${esc(s.stamp)}">${esc(s.stamp)}</div>
+            <div class="stamp ${s.verdict}" tabindex="0" data-tip="${esc(STAMP_TIP[s.verdict])}" aria-label="Status: ${esc(s.stamp)}. ${esc(STAMP_TIP[s.verdict])}">${esc(s.stamp)}</div>
           </div>
           <div class="steps" role="tablist">${STEPS.map((st, i) => `<button role="tab" data-step="${i}" aria-selected="false"><b>${st.key.length === 1 && st.key !== "x" ? st.key : i === 0 ? "•" : "?"}</b>${st.label}</button>`).join("")}</div>
           <div id="step-body"></div>
@@ -487,6 +493,14 @@
       history.replaceState(null, "", `#/case/${s.id}/${i}`);
     };
     $$(".steps button").forEach((b) => b.addEventListener("click", () => go(+b.dataset.step)));
+    const stamp = $(".stamp"), tip = $("#tip");
+    const showTip = () => { const r = stamp.getBoundingClientRect(); tip.textContent = stamp.dataset.tip; tip.hidden = false;
+      tip.style.left = Math.max(8, Math.min(window.innerWidth - 300, r.left + r.width / 2 - 140)) + "px"; tip.style.top = r.bottom + 10 + "px"; };
+    stamp.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") showTip(); });
+    stamp.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") tip.hidden = true; });
+    stamp.addEventListener("click", (e) => { if (e.pointerType === "mouse") return; tip.hidden ? showTip() : (tip.hidden = true); });
+    stamp.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tip.hidden ? showTip() : (tip.hidden = true); } });
+    stamp.addEventListener("blur", () => (tip.hidden = true));
     const start = Math.max(0, Math.min(5, parseInt(stepArg, 10) || 0));
     go(start);
     window.scrollTo({ top: 0 });
