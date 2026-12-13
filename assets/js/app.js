@@ -138,7 +138,6 @@
             <g transform="translate(40,42)"><ellipse rx="22" ry="10" fill="#1d7a6a"/><path d="M20 0 L32 -9 L32 9 Z" fill="#1d7a6a"/>${[[-10,-17],[4,-19],[-18,14],[8,16],[22,-14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#c0522b"/>`).join("")}</g>
             <path d="M90 42 H220" stroke="#c9a55c" stroke-dasharray="4 4" fill="none"/><path d="M214 37 L222 42 L214 47" stroke="#c9a55c" fill="none"/>
             <g transform="translate(272,42)"><ellipse rx="22" ry="10" fill="#1d7a6a"/><path d="M20 0 L32 -9 L32 9 Z" fill="#1d7a6a"/><circle cx="2" cy="-17" r="3.5" fill="#c0522b"/></g>
-            <text x="155" y="64" fill="#8a7f69" font-size="10" text-anchor="middle" font-family="Inter">red dots = parasites (enemies)</text>
           </svg>
           <div class="hero-actions">
             <a class="btn" href="#/briefing">New to this? 2-minute briefing</a>
@@ -148,7 +147,6 @@
         <div class="hypo-card">
           <p class="kicker">What is being tested</p>
           <h2 class="hypo-name">The enemy release hypothesis</h2>
-          <p class="kicker" style="margin-top:.4rem">Formal definition</p>
           <blockquote>“${esc(H.network_definition)}”</blockquote>
           <small>Hypothesis “Enemy release (ER)” in the invasion-biology hypothesis network (Hi Knowledge): <a href="${esc(H.network_definition_url)}" target="_blank" rel="noopener">${esc(H.network_definition_source)}</a></small>
         </div>
