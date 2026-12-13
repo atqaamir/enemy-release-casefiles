@@ -10,10 +10,10 @@ An interactive comparison of how three freshwater studies interpret, operational
 
 | View | What it does |
 |---|---|
-| **Overview** (dashboard) | Three case cards; H-O-C-E lens switcher lining up the studies on one question; a flow diagram (Sankey-style) tracing each study from *comparison baseline* (meaning) to *measures* (measurement) to *verdict*; a **meaning map** placing each study by *who the invader is compared with* (home range vs native neighbours) and *what release means* (fewer enemies vs less harm); meaning-vs-measurement explanations; a verdict scale; three self-check questions. |
+| **Overview** (dashboard) | Three case cards; H-O-C-E lens switcher lining up the studies on one question; a flow diagram (Sankey-style) tracing each study from *comparison baseline* (meaning) to *measures* (measurement) to *verdict*; a **meaning map** placing each study by *who the invader is compared with* (home range vs native neighbours) and *what release means* (fewer enemies vs less harm); meaning-vs-measurement explanations; a verdict scale. |
 | **Case files 001-003** | One per study, in six steps: The case → The claim (H) → The method (O) → The scene (C) → The verdict (E) → Cross-examination. Each has an interactive exhibit. |
 | **Data lab** | The research view: study designs (samples, sites, statistics), an operationalization matrix, and key results re-plotted from the papers' tables (95% CIs, ± SD, 1994 vs 2009 per-taxon prevalence, zero-inflation estimates), each downloadable as CSV. |
-| **Briefing** | A two-minute introduction to enemy release, its narrower sub-hypotheses and the H-O-C-E lenses, for non-specialists. |
+| **Briefing** | A two-minute introduction to enemy release, its narrower sub-hypotheses and the H-O-C-E lenses, for non-specialists, ending with three check-yourself questions. |
 | **Method** | Selection, extraction and classification approach, with full references. |
 
 Every statement carries a **§ source button** giving the section and page, table or figure, and linking to the paper (to the exact figure or table anchor where the publisher allows).
