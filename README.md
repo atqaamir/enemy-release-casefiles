@@ -4,7 +4,7 @@
 
 An interactive comparison of how three freshwater studies interpret, operationalize and test the **enemy release hypothesis**, using the H-O-C-E framework (Hypothesis, Operationalization, Context, Evidence). Built for the EcoAIRE candidate screening task (TIB, Ref. 44/2026).
 
-![Overview](docs/screenshots/overview.png)
+![Overview](docs/screenshots/1-overview.png)
 
 ## What the app shows
 
@@ -18,13 +18,22 @@ An interactive comparison of how three freshwater studies interpret, operational
 
 Every statement carries a **§ source button** giving the section and page, table or figure, and linking to the paper (to the exact figure or table anchor where the publisher allows).
 
-| Meaning map | Case file | Interactive exhibit |
-|---|---|---|
-| ![Meaning map](docs/screenshots/meaning-map.png) | ![Case file](docs/screenshots/case-goby-verdict.png) | ![Exhibit](docs/screenshots/exhibit-amphipod.png) |
+## Screenshots
 
-| Flow diagram | Data lab |
-|---|---|
-| ![Flow diagram](docs/screenshots/sankey.png) | ![Data lab](docs/screenshots/data-lab.png) |
+**Flow diagram:** each study traced from comparison (meaning) to measures (measurement) to verdict.
+![Flow diagram](docs/screenshots/2-flow-diagram.png)
+
+**Meaning map:** which version of the hypothesis each study tests.
+![Meaning map](docs/screenshots/3-meaning-map.png)
+
+**Case file:** six steps per study, every note linked to its page, table or figure.
+![Case file](docs/screenshots/4-case-file.png)
+
+**Interactive exhibit:** the same amphipods, two questions (infection vs harm).
+![Exhibit](docs/screenshots/5-exhibit.png)
+
+**Data lab:** results re-plotted from the papers' tables, downloadable as CSV.
+![Data lab](docs/screenshots/6-data-lab.png)
 
 ## The hypothesis and the three publications
 
