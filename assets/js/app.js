@@ -486,7 +486,6 @@
     const src = D.sources[s.source];
     const idx = D.studies.indexOf(s);
     $("#main").innerHTML = `
-      <div class="folder-nav"><a href="#/">← Back to overview</a></div>
       <div class="folder c-${s.id}" data-tab="CASE FILE ${s.case_no}">
         <div class="sheet">
           <div class="case-head">
