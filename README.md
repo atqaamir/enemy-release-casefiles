@@ -10,19 +10,21 @@ An interactive comparison of how three freshwater studies interpret, operational
 
 | View | What it does |
 |---|---|
-| **Overview** (dashboard) | Three case cards; H-O-C-E lens switcher lining up the studies on one question; a flow diagram (Sankey-style) tracing each study from *comparison baseline* (meaning) to *measures* (measurement) to *verdict*; meaning-vs-measurement explanations; a verdict scale; three self-check questions. |
+| **Overview** (dashboard) | Three case cards; H-O-C-E lens switcher lining up the studies on one question; a **meaning map** placing each study by *who the invader is compared with* (home range vs native neighbours) and *what release means* (fewer enemies vs less harm); meaning-vs-measurement explanations; a verdict scale; three self-check questions. |
 | **Case files 001-003** | One per study, in six steps: The case → The claim (H) → The method (O) → The scene (C) → The verdict (E) → Cross-examination. Each has an interactive exhibit. |
-| **Data lab** | The research view: study designs (samples, sites, statistics), an operationalization matrix, and key results re-plotted from the papers' tables (95% CIs, ± SD, 1994 vs 2009 per-taxon prevalence, zero-inflation estimates), each downloadable as CSV. |
+| **Data lab** | The research view: study designs (samples, sites, statistics), an operationalization matrix, and key results re-plotted from the papers' tables (95% CIs, ± SD, 1994 vs 2009 per-taxon prevalence, zero-inflation estimates), each downloadable as CSV; plus a flow view (Sankey-style) tracing each study from comparison baseline to measured variables. |
 | **Briefing** | A two-minute introduction to enemy release, its narrower sub-hypotheses and the H-O-C-E lenses, for non-specialists. |
 | **Method** | Selection, extraction and classification approach, with full references. |
 
 Every statement carries a **§ source button** giving the section and page, table or figure, and linking to the paper (to the exact figure or table anchor where the publisher allows).
 
-| Case file | Interactive exhibit | Flow diagram |
+| Meaning map | Case file | Interactive exhibit |
 |---|---|---|
-| ![Case file](docs/screenshots/case-goby-verdict.png) | ![Exhibit](docs/screenshots/exhibit-amphipod.png) | ![Sankey](docs/screenshots/sankey.png) |
+| ![Meaning map](docs/screenshots/meaning-map.png) | ![Case file](docs/screenshots/case-goby-verdict.png) | ![Exhibit](docs/screenshots/exhibit-amphipod.png) |
 
-![Data lab](docs/screenshots/data-lab.png)
+| Data lab | Flow view |
+|---|---|
+| ![Data lab](docs/screenshots/data-lab.png) | ![Flow view](docs/screenshots/sankey.png) |
 
 ## The hypothesis and the three publications
 
@@ -49,7 +51,7 @@ Background references: Enders, M. et al. (2020) *Global Ecology and Biogeography
    - **Measurement:** studies test the same claim with different variables or methods (e.g. richness vs prevalence; literature checklists vs dissections).
    - **Meaning:** the claim itself changes: a different comparison baseline, harm instead of enemy numbers, or an added duration claim.
 5. **Verdict scale.** A qualitative placement based on each paper's reported results, not a computed effect size.
-6. **Visualization.** A static, client-side app: a dashboard for quick comparison, plus one case file per study for depth. The flow diagram uses equal band widths: paths, not quantities, carry the information.
+6. **Visualization.** A static, client-side app: a dashboard for quick comparison, one case file per study for depth, and a data lab for re-plotted results. The meaning map separates the two axes on which the hypothesis' meaning varies; the flow view uses equal band widths, so paths, not quantities, carry the information.
 
 **Limitations.** Three studies illustrate the range of interpretations; they are not a systematic review. Page references for case 003 point to section, figure and table numbers in the open-access PubMed Central version. One value (the Nordic count in Tierney et al. Fig. 1, ≈27) is read from a bar chart. Data-lab values are transcribed from published tables, not re-analysed from raw data. The four sub-hypothesis labels are a plain-language simplification of the published hierarchy.
 
@@ -74,7 +76,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ```
 index.html              app shell
 assets/css/style.css    styles
-assets/js/app.js        routing, dashboard, case files, exhibits, flow diagram, data lab charts
+assets/js/app.js        routing, dashboard, meaning map, case files, exhibits, data lab charts, flow view
 data/studies.json       extracted H-O-C-E data with source locations
 docs/screenshots/       interface screenshots
 ```

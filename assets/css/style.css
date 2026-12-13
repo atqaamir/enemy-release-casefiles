@@ -302,3 +302,21 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
   .bar-row { grid-template-columns: 6.5rem 1fr 2.2rem; }
   .nav a { padding: .35rem .55rem; font-size: .84rem; }
 }
+
+/* meaning map */
+.mm { display: grid; grid-template-columns: 11rem 1fr 1fr; gap: .6rem; margin-top: .4rem; }
+.mm-corner { font: .78rem var(--type); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); align-self: end; padding-bottom: .4rem; }
+.mm-head { font: 600 .95rem var(--sans); padding: .6rem .8rem; background: #e7def4; color: #3b2d63; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.mm-row { display: flex; flex-direction: column; justify-content: center; padding: .6rem .8rem; background: #d9ece5; color: #1d4a3e; border-radius: 8px; }
+.mm-row span { font-size: .78rem; opacity: .8; }
+.mm-cell { min-height: 140px; border: 2px dashed var(--line); border-radius: 10px; padding: .7rem; display: flex; flex-wrap: wrap; gap: .6rem; align-content: center; justify-content: center; background: var(--paper); }
+.mm-chip { display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; padding: .65rem .8rem; border-radius: 10px; border: 2px solid var(--c); background: var(--paper-2); cursor: pointer; font: inherit; color: inherit; min-width: 11rem; box-shadow: var(--shadow); transition: transform .15s; }
+.mm-chip:hover, .mm-chip.on { transform: translateY(-2px); background: #fff; }
+.mm-chip.on { outline: 3px solid var(--c); outline-offset: 1px; }
+.mm-case { font: 600 .92rem var(--sans); color: var(--c); }
+.mm-res { font: 600 .74rem var(--sans); color: #fff; padding: .12rem .55rem; border-radius: 999px; }
+.mm-res.supports { background: var(--v-supports); } .mm-res.supports_fading { background: var(--v-fading); } .mm-res.against { background: #b8442f; }
+.mm-empty { text-align: center; color: var(--ink-3); font-size: .88rem; margin: 0; }
+.clock { font-size: .9em; }
+#map-info { margin-top: 1rem; }
+@media (max-width: 700px) { .mm { grid-template-columns: 1fr; } .mm-corner { display: none; } .mm-head { order: 0; } }
