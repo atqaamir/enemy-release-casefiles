@@ -59,21 +59,30 @@
       "citation": "Tierney, P.A., Caffrey, J.M., Matthews, S.M., Costantini, E. & Holland, C.V. (2020). Evidence for enemy release in invasive common dace Leuciscus leuciscus in Ireland: a helminth community survey and systematic review. Journal of Helminthology 94, e191, 1-10.",
       "doi": "10.1017/S0022149X20000759",
       "url": "https://doi.org/10.1017/S0022149X20000759",
-      "access": "Open access (© The Author(s) 2020, published by Cambridge University Press)"
+      "access": "Open access (© The Author(s) 2020, published by Cambridge University Press)",
+      "authors_year": "Tierney, P.A., Caffrey, J.M., Matthews, S.M., Costantini, E. & Holland, C.V. (2020).",
+      "title": "Evidence for enemy release in invasive common dace Leuciscus leuciscus in Ireland: a helminth community survey and systematic review.",
+      "journal": "Journal of Helminthology 94, e191, 1-10."
     },
     "gendron2012": {
       "short": "Gendron et al. 2012",
       "citation": "Gendron, A.D., Marcogliese, D.J. & Thomas, M. (2012). Invasive species are less parasitized than native competitors, but for how long? The case of the round goby in the Great Lakes-St. Lawrence Basin. Biological Invasions 14, 367-384.",
       "doi": "10.1007/s10530-011-0083-y",
       "url": "https://doi.org/10.1007/s10530-011-0083-y",
-      "access": "Subscription (page references given to the published version)"
+      "access": "Subscription (page references given to the published version)",
+      "authors_year": "Gendron, A.D., Marcogliese, D.J. & Thomas, M. (2012).",
+      "title": "Invasive species are less parasitized than native competitors, but for how long? The case of the round goby in the Great Lakes-St. Lawrence Basin.",
+      "journal": "Biological Invasions 14, 367-384."
     },
     "galipaud2017": {
       "short": "Galipaud et al. 2017",
       "citation": "Galipaud, M., Bollache, L. & Lagrue, C. (2017). Variations in infection levels and parasite-induced mortality among sympatric cryptic lineages of native amphipods and a congeneric invasive species: Are native hosts always losing? International Journal for Parasitology: Parasites and Wildlife 6(3), 439-447.",
       "doi": "10.1016/j.ijppaw.2017.04.005",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715213/",
-      "access": "Open access (CC BY-NC-ND 4.0); links point to figure and table anchors in the PubMed Central version"
+      "access": "Open access (CC BY-NC-ND 4.0); links point to figure and table anchors in the PubMed Central version",
+      "authors_year": "Galipaud, M., Bollache, L. & Lagrue, C. (2017).",
+      "title": "Variations in infection levels and parasite-induced mortality among sympatric cryptic lineages of native amphipods and a congeneric invasive species: Are native hosts always losing?",
+      "journal": "International Journal for Parasitology: Parasites and Wildlife 6(3), 439-447."
     }
   },
   "studies": [

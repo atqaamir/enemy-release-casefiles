@@ -376,3 +376,7 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 .mm-head, .mm-cell:has(.mm-empty) { cursor: pointer; }
 @media (max-width: 700px) { .mm-head::after { content: "ⓘ"; margin-left: auto; padding-left: .4rem; opacity: .6; } .mm-head .pill { margin-left: auto; } }
 .mm-head, .mm-cell, .mm-chip, .mm-row { -webkit-tap-highlight-color: transparent; }
+.ref-title { color: var(--ink); font-weight: 500; text-decoration-color: var(--c); text-underline-offset: 3px; } .ref-title:hover { color: var(--c); }
+.ref-item { cursor: pointer; transition: transform .15s, box-shadow .15s; position: relative; padding-right: 2.4rem; }
+.ref-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.ref-item::after { content: "→"; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--c); font-size: 1.2rem; }

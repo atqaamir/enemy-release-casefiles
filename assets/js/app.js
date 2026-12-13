@@ -223,10 +223,9 @@
       </section>
       <section class="section" aria-labelledby="refs-h">
         <div class="section-head"><div><p class="kicker">Sources</p><h2 id="refs-h">The three publications</h2></div></div>
-        <div class="refs-list">${D.studies.map((s) => { const src = D.sources[s.source]; return `<div class="ref-item c-${s.id}">
+        <div class="refs-list">${D.studies.map((s) => { const src = D.sources[s.source]; return `<div class="ref-item c-${s.id}" data-case="${s.id}" role="link" tabindex="0" aria-label="Open case file ${s.case_no}">
           <span class="case-no">CASE ${s.case_no}</span>
-          <p>${esc(src.citation)}</p>
-          <p class="ref-links"><a href="https://doi.org/${esc(src.doi)}" target="_blank" rel="noopener">doi: ${esc(src.doi)} ↗</a> <span class="pill">${esc(src.access.split(" (")[0])}</span> <a href="#/case/${s.id}">Open case file →</a></p></div>`; }).join("")}</div>
+          <p>${esc(src.authors_year)} <a class="ref-title" href="https://doi.org/${esc(src.doi)}" target="_blank" rel="noopener">${esc(src.title)}</a> ${esc(src.journal)}</p></div>`; }).join("")}</div>
         <p class="sankey-note">Hypothesis: <a href="${esc(D.hypothesis.network_url)}" target="_blank" rel="noopener">Hi Knowledge invasion biology hypothesis network</a>; definition from Enders et al. 2020, Global Ecology and Biogeography 29:978-991. Full method and background references: <a href="#/method">Method</a>.</p>
       </section>`;
 
@@ -234,6 +233,11 @@
     $$(".lens-tabs button").forEach((b) => b.addEventListener("click", () => initLens(b.dataset.lens)));
     drawSankey();
     initMap();
+    $$(".ref-item").forEach((box) => {
+      const open = () => (location.hash = `#/case/${box.dataset.case}`);
+      box.addEventListener("click", (e) => { if (!e.target.closest("a")) open(); });
+      box.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.target.closest("a")) open(); });
+    });
     $$('[data-scroll="compare"]').forEach((b) => b.addEventListener("click", () => {
       const target = window.matchMedia("(max-width: 900px)").matches ? "#map-section" : "#sankey-section";
       $(target).scrollIntoView({ behavior: "smooth", block: "start" });
