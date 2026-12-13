@@ -373,3 +373,6 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 @media (max-width: 900px) { #sankey-section { display: none; } }
 #sankey-section, #map-section { scroll-margin-top: 90px; }
 @media (max-width: 700px) { #map-section { scroll-margin-top: 130px; } }
+.mm-head, .mm-cell:has(.mm-empty) { cursor: pointer; }
+@media (max-width: 700px) { .mm-head::after { content: "ⓘ"; margin-left: auto; padding-left: .4rem; opacity: .6; } .mm-head .pill { margin-left: auto; } }
+.mm-head, .mm-cell, .mm-chip, .mm-row { -webkit-tap-highlight-color: transparent; }

@@ -193,7 +193,7 @@
         <div class="section-head"><div><p class="kicker">The same picture, simplified</p><h2 id="map-h">The meaning map</h2></div>
           <p>Each study asks a slightly different version of “enemy release”.</p></div>
         ${meaningMap()}
-        <div class="sankey-info" id="map-info" aria-live="polite">Click a chip to see what that study measured and found. <span class="clock" aria-hidden="true">⏱</span> = the study also asks whether release lasts over time.</div>
+        <div class="sankey-info" id="map-info" aria-live="polite">Tap or click any box or heading for an explanation. <span class="clock" aria-hidden="true">⏱</span> = the study also asks whether release lasts over time.</div>
         
       </section>
 
@@ -307,7 +307,7 @@
       cells += `<div class="mm-row r${ri}" data-tip="${esc(rowTip[ri])}"><strong>${r}</strong><span>${rowSub[ri]}</span></div>`;
       cols.forEach((c, ci) => {
         const chips = MAP_CHIPS.map((ch, i) => ({ ...ch, i })).filter((ch) => ch.col === ci && ch.row === ri);
-        cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""} Click for the source.`)}">
+        cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}" data-tip="${esc(rowTip[ri])}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""} Click for the source.`)}">
             <span class="mm-case">${s.case_no} ${esc(s.invader_short)}${ch.clock ? ' <span class="clock" title="also tests time">⏱</span>' : ""}</span>
             <span class="mm-res ${ch.res}">${ch.resLabel}</span></button>`; }).join("")
           : `<p class="mm-empty" data-tip="${esc(emptyTip)}"><span class="mm-long">Not tested by these three studies.<br><small>Would an invader suffer less from enemies than it did at home?</small></span><span class="mm-short">Not tested here</span></p>`}</div>`;
@@ -319,9 +319,14 @@
   function initMap() {
     const tip = $("#tip");
     $$("#map-section [data-tip]").forEach((el) => {
-      el.addEventListener("mouseenter", () => { tip.textContent = el.dataset.tip; tip.hidden = false; });
+      el.addEventListener("mouseenter", () => { if (el.classList.contains("mm-cell")) return; tip.textContent = el.dataset.tip; tip.hidden = false; });
       el.addEventListener("mousemove", (e) => { tip.style.left = Math.min(window.innerWidth - 300, e.clientX + 14) + "px"; tip.style.top = e.clientY + 16 + "px"; });
       el.addEventListener("mouseleave", () => (tip.hidden = true));
+      if (!el.classList.contains("mm-chip")) el.addEventListener("click", (e) => {
+        if (el.classList.contains("mm-cell") && e.target.closest(".mm-chip, .mm-empty")) return;
+        $$(".mm-chip").forEach((x) => x.classList.remove("on"));
+        $("#map-info").textContent = el.dataset.tip;
+      });
     });
     $$(".mm-chip").forEach((b) => b.addEventListener("click", () => {
       $$(".mm-chip").forEach((x) => x.classList.remove("on"));
