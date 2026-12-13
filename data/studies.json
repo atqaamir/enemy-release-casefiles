@@ -1,0 +1,732 @@
+{
+  "hypothesis": {
+    "name": "Enemy release hypothesis (ERH)",
+    "network_definition": "The absence of enemies in the exotic range is a cause of invasion success.",
+    "network_definition_source": "Enders et al. 2020, Global Ecology and Biogeography 29:978-991, Table 1 (ER), adapted from Keane & Crawley 2002",
+    "network_definition_url": "https://doi.org/10.1111/geb.13082",
+    "refined_definition": "A reduced pressure by enemies in the non-native range contributes to invasion success.",
+    "refined_definition_source": "Heger et al. 2024, Hypothesis Description: Enemy Release Hypothesis, Research Ideas and Outcomes 10: e107393",
+    "refined_definition_url": "https://doi.org/10.3897/rio.10.e107393",
+    "plain": "Species moved to a new place may leave their parasites and predators behind. With fewer enemies holding them back, they can grow, spread and outcompete local species.",
+    "sub_hypotheses": [
+      {
+        "id": "biogeographic",
+        "label": "Fewer enemies than back home",
+        "comparison": "Invader in its new range vs. the same species in its native range",
+        "approach": "Biogeographic comparison"
+      },
+      {
+        "id": "community",
+        "label": "Fewer enemies than its new neighbours",
+        "comparison": "Invader vs. native species living in the same place",
+        "approach": "Community comparison"
+      },
+      {
+        "id": "impact",
+        "label": "Less harmed by enemies than its neighbours",
+        "comparison": "How much enemies hurt the invader vs. native species (mortality, resistance)",
+        "approach": "Impact comparison"
+      },
+      {
+        "id": "duration",
+        "label": "Release fades with time",
+        "comparison": "Recently arrived vs. long-established populations of the invader",
+        "approach": "Temporal comparison"
+      }
+    ],
+    "sub_hypotheses_note": "Simplified from the hierarchy-of-hypotheses approach (Heger & Jeschke 2014, Oikos 123:741-750), which splits the broad ERH into narrower, testable versions. The four labels here are our own plain-language summary of the branches these three studies touch."
+  },
+  "glossary": {
+    "helminth": "A parasitic worm: flukes (digeneans), tapeworms (cestodes), roundworms (nematodes) and thorny-headed worms (acanthocephalans).",
+    "acanthocephalan": "A thorny-headed parasitic worm. Its larvae live in small crustaceans such as amphipods; adults live in fish or birds that eat them.",
+    "richness": "How many different kinds (taxa) of parasite are found. Counts kinds, not individual worms.",
+    "component community": "All parasite kinds found across the whole sample of one host species at one place.",
+    "infracommunity": "The parasites inside one individual host. Mean infracommunity richness = average number of parasite kinds per fish.",
+    "prevalence": "The percentage of hosts that carry at least one parasite.",
+    "abundance": "Average number of parasite individuals per host, counting uninfected hosts as zero.",
+    "intensity": "Average number of parasite individuals per infected host (uninfected hosts excluded).",
+    "MOTU": "Molecular operational taxonomic unit: a genetic lineage that looks identical to others but is distinct in its DNA, a 'hidden' species.",
+    "amphipod": "A small shrimp-like freshwater crustacean, an important food for fish.",
+    "parasite-induced mortality": "Hosts dying because of their parasites. Detected here from body-size patterns: if heavily infected animals die young, parasite counts drop in the largest (oldest) animals.",
+    "core vs front": "The core is where an invader has lived longest; the front is the leading edge of its spread, colonised most recently.",
+    "space-for-time substitution": "Comparing places of different invasion age at one moment as a stand-in for following one place over the years."
+  },
+  "sources": {
+    "tierney2020": {
+      "short": "Tierney et al. 2020",
+      "citation": "Tierney, P.A., Caffrey, J.M., Matthews, S.M., Costantini, E. & Holland, C.V. (2020). Evidence for enemy release in invasive common dace Leuciscus leuciscus in Ireland: a helminth community survey and systematic review. Journal of Helminthology 94, e191, 1-10.",
+      "doi": "10.1017/S0022149X20000759",
+      "url": "https://doi.org/10.1017/S0022149X20000759",
+      "access": "Open access (© The Author(s) 2020, published by Cambridge University Press)"
+    },
+    "gendron2012": {
+      "short": "Gendron et al. 2012",
+      "citation": "Gendron, A.D., Marcogliese, D.J. & Thomas, M. (2012). Invasive species are less parasitized than native competitors, but for how long? The case of the round goby in the Great Lakes-St. Lawrence Basin. Biological Invasions 14, 367-384.",
+      "doi": "10.1007/s10530-011-0083-y",
+      "url": "https://doi.org/10.1007/s10530-011-0083-y",
+      "access": "Subscription (page references given to the published version)"
+    },
+    "galipaud2017": {
+      "short": "Galipaud et al. 2017",
+      "citation": "Galipaud, M., Bollache, L. & Lagrue, C. (2017). Variations in infection levels and parasite-induced mortality among sympatric cryptic lineages of native amphipods and a congeneric invasive species: Are native hosts always losing? International Journal for Parasitology: Parasites and Wildlife 6(3), 439-447.",
+      "doi": "10.1016/j.ijppaw.2017.04.005",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715213/",
+      "access": "Open access (CC BY-NC-ND 4.0); links point to figure and table anchors in the PubMed Central version"
+    }
+  },
+  "studies": [
+    {
+      "id": "dace",
+      "case_no": "001",
+      "codename": "The fish that left its enemies at home",
+      "source": "tierney2020",
+      "invader": "Common dace (Leuciscus leuciscus)",
+      "invader_short": "Common dace",
+      "habitat": "Rivers, Ireland",
+      "place": "Munster Blackwater and River Barrow, Ireland",
+      "enemies": "Parasitic worms (helminths)",
+      "sub_hypotheses": [
+        "biogeographic",
+        "duration"
+      ],
+      "compared_against": [
+        "Itself, back home",
+        "Itself, over time"
+      ],
+      "measures": [
+        "Parasite kinds (richness)",
+        "Infection rate (prevalence)"
+      ],
+      "verdict": "supports",
+      "verdict_label": "Supports",
+      "stamp": "Case closed",
+      "one_liner": "Irish dace carry far fewer kinds of parasitic worm than dace in Britain or mainland Europe, and the newest populations carry fewest of all.",
+      "H": {
+        "plain": "Dace brought to Ireland lost parasites on the way, so Irish dace should carry fewer kinds of parasite than dace in their native range. The newest populations, at the edge of the spread, should be the least parasitised.",
+        "detail": "The authors also asked whether dace had replaced lost parasites by picking up Irish ones, and predicted parasite diversity would be lowest in Ireland, intermediate in Great Britain and highest in continental Europe.",
+        "evidence": [
+          {
+            "text": "Three research questions: reduced parasite diversity vs native range; replacement by local parasites; enhanced release at the invasion front",
+            "loc": "Introduction, final paragraph",
+            "page": "p. 2"
+          }
+        ],
+        "quote": "is the parasite diversity of common dace in Ireland reduced",
+        "quote_loc": "Introduction, p. 2"
+      },
+      "O": {
+        "plain": "Two tests. (1) A systematic literature review counting helminth kinds recorded from dace across Europe and Ireland. (2) A field survey of 287 dace, dissected and checked for worms, comparing the long-invaded core with the newly invaded front.",
+        "items": [
+          {
+            "measure": "Parasite kinds per region (literature)",
+            "glossary": "richness",
+            "detail": "Records of helminths in dace compiled from Web of Science, Google Scholar and the Natural History Museum host-parasite database.",
+            "loc": "Materials and methods (systematic review); Fig. 1",
+            "page": "pp. 3, 6 (Fig. 1)"
+          },
+          {
+            "measure": "Parasite kinds per site and per fish",
+            "glossary": "richness",
+            "detail": "Total number of taxa, mean and maximum richness per fish, Brillouin's and Simpson's diversity indices.",
+            "loc": "Materials and methods; Table 2",
+            "page": "pp. 3-4 (Table 2)"
+          },
+          {
+            "measure": "Infection rate and load",
+            "glossary": "prevalence",
+            "detail": "Prevalence and mean intensity per helminth taxon, modelled with mixed models (region and fish length as fixed effects).",
+            "loc": "Materials and methods; Table 3",
+            "page": "pp. 3-5 (Table 3)"
+          }
+        ]
+      },
+      "C": {
+        "plain": "An island with few native freshwater fish and no native relatives of the dace (no native cyprinids), so local parasites have few suitable hosts to come from.",
+        "items": [
+          {
+            "label": "Introduction history",
+            "text": "Dace arrived in the Munster Blackwater (Co. Cork) in 1889 as released bait fish from Great Britain.",
+            "loc": "Introduction",
+            "page": "p. 2"
+          },
+          {
+            "label": "Core",
+            "text": "Munster Blackwater (Fermoy, Glanworth): invaded more than 120 years before sampling. 119 dace.",
+            "loc": "Materials and methods; Table 1",
+            "page": "pp. 2-3 (Table 1)"
+          },
+          {
+            "label": "Front",
+            "text": "Upper River Barrow (Monasterevin, Portarlington, River Slate): colonised less than 5 years before sampling (dace reached the lower Barrow in 1992). 168 dace.",
+            "loc": "Materials and methods; Table 1",
+            "page": "pp. 2-3 (Table 1)"
+          },
+          {
+            "label": "When",
+            "text": "Electrofishing in July-August 2015 and 2017.",
+            "loc": "Materials and methods",
+            "page": "p. 2"
+          },
+          {
+            "label": "Why it matters",
+            "text": "Ireland's low fish diversity and lack of native cyprinids may slow the pick-up of local parasites, which keeps release going longer.",
+            "loc": "Discussion",
+            "page": "p. 7"
+          }
+        ]
+      },
+      "E": {
+        "plain": "Support. Ireland: 3 helminth species recorded in dace, against 24 in Great Britain and 84 in continental Europe. Core sites held 4 taxa; the front held only one (and none in 2017). Most fish (82%) carried no worms at all.",
+        "items": [
+          {
+            "finding": "3 helminth species in Irish dace vs 24 in Great Britain and 84 in continental Europe.",
+            "loc": "Results (systematic review); Fig. 1",
+            "page": "pp. 4, 6 (Fig. 1)",
+            "direction": "supports"
+          },
+          {
+            "finding": "Core sites had higher parasite diversity than the front on every measure (4 taxa vs 1); the front had a single species in 2015 and none in 2017.",
+            "loc": "Results; Table 2",
+            "page": "p. 4 (Table 2)",
+            "direction": "supports"
+          },
+          {
+            "finding": "Pomphorhynchus tereticollis was more prevalent at the core (P < 0.001), but intensity did not differ (P = 0.53). The few infected front fish (3.7%) carried heavy loads (mean 48 worms).",
+            "loc": "Results; Table 3",
+            "page": "pp. 4-5 (Table 3)",
+            "direction": "mixed"
+          },
+          {
+            "finding": "Diversity stayed low at the core even after more than 120 years: release may last a long time.",
+            "loc": "Discussion",
+            "page": "pp. 6-7",
+            "direction": "supports"
+          }
+        ],
+        "caveats": [
+          "Core vs front is a 'space for time' substitution, not the same population followed over time (p. 2).",
+          "The single front parasite may have disappeared by chance in 2017, and sub-site sample sizes differed between years (p. 6).",
+          "Literature checklists from different countries reflect different sampling effort (pp. 4-5)."
+        ],
+        "quote": "common dace have lost parasites in the process of invasion",
+        "quote_loc": "Discussion, p. 5"
+      },
+      "exhibit": {
+        "type": "regions",
+        "title": "Exhibit A: Parasite kinds recorded in dace, by region",
+        "regions": [
+          {
+            "name": "Continental Europe",
+            "value": 84,
+            "status": "native range (excl. Nordics)"
+          },
+          {
+            "name": "Nordics",
+            "value": 27,
+            "status": "native range (≈27, read from Fig. 1)"
+          },
+          {
+            "name": "Great Britain",
+            "value": 24,
+            "status": "native range (source of Irish dace)"
+          },
+          {
+            "name": "Ireland",
+            "value": 3,
+            "status": "invaded range"
+          }
+        ],
+        "sites": [
+          {
+            "name": "Core (Blackwater, invaded 1889)",
+            "value": 4
+          },
+          {
+            "name": "Front (upper Barrow, invaded < 5 years)",
+            "value": 1
+          }
+        ],
+        "note": "Regional counts from the systematic review (Fig. 1, p. 6; the Nordic value is read from the bar chart). Site counts are helminth taxa in the field survey (Table 2, p. 4).",
+        "loc": "Fig. 1 (p. 6); Table 2 (p. 4)"
+      },
+      "differs": "Compares the invader with itself in its home range (biogeographic). It never looks at native Irish fish, so it shows that dace lost enemies, not that they are better off than their rivals."
+    },
+    {
+      "id": "goby",
+      "case_no": "002",
+      "codename": "The clean newcomer, for now",
+      "source": "gendron2012",
+      "invader": "Round goby (Neogobius melanostomus)",
+      "invader_short": "Round goby",
+      "habitat": "River and lake, Canada/USA",
+      "place": "St. Lawrence River (Quebec) and Lake St. Clair (Michigan)",
+      "enemies": "Parasitic worms (helminths)",
+      "sub_hypotheses": [
+        "community",
+        "duration"
+      ],
+      "compared_against": [
+        "Native neighbours",
+        "Itself, over time"
+      ],
+      "measures": [
+        "Parasite kinds (richness)",
+        "Parasites per fish (abundance)",
+        "Infection rate (prevalence)"
+      ],
+      "verdict": "supports_fading",
+      "verdict_label": "Supports, but fading",
+      "stamp": "Case reopened",
+      "one_liner": "Newly arrived round gobies carry far fewer parasites than the native fish they compete with, but in an older population the gap closed fast.",
+      "H": {
+        "plain": "The invader should be less parasitised than native fish that compete with it in the same place, and that advantage may only last during the early phase of the invasion.",
+        "detail": "The authors tested two things: (1) whether introduced gobies were less parasitised than native competitors in the invaded range, and (2) whether this low parasitism was limited to the early phase or maintained through time.",
+        "quote": "whether the introduced populations of gobies were less parasitized than fish competitors native to the invaded range",
+        "evidence": [
+          {
+            "text": "The two research questions",
+            "loc": "Introduction, final paragraph",
+            "page": "p. 369"
+          },
+          {
+            "text": "Why compare with local competitors instead of the home range: most earlier studies compared ranges; less is known about the invader vs. its local competitors",
+            "loc": "Introduction",
+            "page": "p. 368"
+          }
+        ]
+      },
+      "O": {
+        "plain": "Fish of similar size were dissected and every parasitic worm counted. Round gobies were compared with two native fish caught at the same sites. A second test repeated a 1994 survey in Lake St. Clair, with the same stations, season, gear and crew, in 2009.",
+        "items": [
+          {
+            "measure": "Parasite kinds per fish and per site",
+            "glossary": "infracommunity",
+            "detail": "Mean infracommunity richness and component community richness, compared with ANOVA on rank-transformed data and Tukey tests.",
+            "loc": "Calculations and statistical analyses; Fig. 4a; Table 2",
+            "page": "pp. 371-372, 377"
+          },
+          {
+            "measure": "Parasites per fish",
+            "glossary": "abundance",
+            "detail": "Mean abundance of all helminths per fish, per species and site.",
+            "loc": "Fig. 4b",
+            "page": "pp. 374, 377"
+          },
+          {
+            "measure": "Infection rate",
+            "glossary": "prevalence",
+            "detail": "Share of fish with at least one helminth, per species and site.",
+            "loc": "Results; Table 2",
+            "page": "pp. 373, 375-376"
+          },
+          {
+            "measure": "Change over 15 years",
+            "glossary": "richness",
+            "detail": "2009 sample (42 gobies) compared with published 1994 summary data (62 gobies); missing descriptors derived conservatively.",
+            "loc": "Temporal change in parasite fauna; Table 3; Fig. 6",
+            "page": "pp. 370, 372, 378-379"
+          },
+          {
+            "measure": "Body condition",
+            "glossary": null,
+            "detail": "Fulton's condition factor correlated with parasite load, to look for a cost of parasitism.",
+            "loc": "Results",
+            "page": "p. 374"
+          }
+        ]
+      },
+      "C": {
+        "plain": "A freshly invaded river where the goby competes for the same food as a declining native fish, plus a lake where it has lived since 1990.",
+        "items": [
+          {
+            "label": "Recent invasion",
+            "text": "Three St. Lawrence River sites (Sorel, Îlet Vert, Îles de la Paix) sampled in June 2007 or 2009, within 2 years of the goby's first local sighting.",
+            "loc": "Study area and fish sampling; Fig. 1",
+            "page": "p. 369"
+          },
+          {
+            "label": "Native rivals",
+            "text": "Logperch (a darter that declined after the goby arrived) and spottail shiner, about 30 fish per species and site, 40-80 mm long.",
+            "loc": "Study area and fish sampling; Table 1",
+            "page": "pp. 370, 372"
+          },
+          {
+            "label": "Real competition",
+            "text": "Gut contents showed strong diet overlap between goby and logperch (amphipods, chironomids, other flies).",
+            "loc": "Results; Fig. 3",
+            "page": "p. 373"
+          },
+          {
+            "label": "Older invasion",
+            "text": "Lake St. Clair, where the goby was established since 1990; 1994 survey repeated in August-September 2009.",
+            "loc": "Temporal change in parasite fauna; Fig. 2",
+            "page": "p. 370"
+          },
+          {
+            "label": "Home range contrast",
+            "text": "In the Black Sea region, the round goby is often the most parasitised of its goby competitors, with mean loads in the hundreds of worms per fish.",
+            "loc": "Discussion",
+            "page": "pp. 379-380"
+          }
+        ]
+      },
+      "E": {
+        "plain": "Support, with a time limit. In the river, gobies carried 8 parasite kinds against 25 and 24 in the two natives, and never more than 2 worms per fish on average. But in Lake St. Clair, parasite kinds rose from 6 (1994) to 15 (2009).",
+        "items": [
+          {
+            "finding": "Round goby: 8 helminth taxa in total; logperch 25; spottail shiner 24.",
+            "loc": "Results; Table 2",
+            "page": "pp. 373, 375-376",
+            "direction": "supports"
+          },
+          {
+            "finding": "About half the gobies were infected (47-73% by site) vs 96-100% of native fish.",
+            "loc": "Results",
+            "page": "p. 373",
+            "direction": "supports"
+          },
+          {
+            "finding": "Gobies had significantly fewer parasite kinds per fish and fewer worms per fish than both natives at every site (P < 0.0001); logperch up to 18 times more parasitised.",
+            "loc": "Results; Fig. 4",
+            "page": "pp. 374, 377",
+            "direction": "supports"
+          },
+          {
+            "finding": "No link between parasite load and body condition in gobies; weak, mostly non-significant trends in natives. A real fitness cost was not shown.",
+            "loc": "Results; Discussion",
+            "page": "pp. 374, 380-381",
+            "direction": "neutral"
+          },
+          {
+            "finding": "Lake St. Clair: parasite kinds rose from 6 (1994, n = 62) to 15 (2009, n = 42); kinds per fish rose from 1.19 to 3.00; worms per fish almost doubled.",
+            "loc": "Table 3; Fig. 6",
+            "page": "pp. 374, 378-379",
+            "direction": "against"
+          }
+        ],
+        "quote": "the reduced parasitism experienced by an introduced species may be of short duration",
+        "quote_loc": "Discussion, p. 377",
+        "caveats": [
+          "The 1994 data were only available as published summaries, so some values had to be derived.",
+          "No native fish was followed over the same 15 years, so other environmental changes cannot be fully ruled out (the authors discuss water levels and zebra mussels).",
+          "Lower parasitism is assumed, not shown, to give a competitive advantage."
+        ]
+      },
+      "exhibit": {
+        "type": "timeline",
+        "title": "Exhibit B: The goby among its neighbours, then and now",
+        "neighbours": [
+          {
+            "name": "Round goby (invader)",
+            "taxa": 8,
+            "prevalence": "47-73%",
+            "invader": true
+          },
+          {
+            "name": "Logperch (native)",
+            "taxa": 25,
+            "prevalence": "96-100%"
+          },
+          {
+            "name": "Spottail shiner (native)",
+            "taxa": 24,
+            "prevalence": "97-100%"
+          }
+        ],
+        "years": [
+          {
+            "year": 1994,
+            "taxa": 6,
+            "per_fish": 1.19,
+            "n": 62,
+            "label": "4 years after arrival"
+          },
+          {
+            "year": 2009,
+            "taxa": 15,
+            "per_fish": 3.0,
+            "n": 42,
+            "label": "19 years after arrival"
+          }
+        ],
+        "note": "Neighbour counts: St. Lawrence River, Table 2. Timeline: Lake St. Clair, Table 3 (1994 values from Muzzall et al. 1995).",
+        "loc": "Table 2; Table 3"
+      },
+      "differs": "Compares the invader with native competitors living alongside it (community), and adds time. That asks whether the invader has an edge over its rivals right now, a different question from whether it lost parasites from home."
+    },
+    {
+      "id": "amphipod",
+      "case_no": "003",
+      "codename": "Infected, but unharmed?",
+      "source": "galipaud2017",
+      "invader": "Gammarus roeseli (invasive amphipod)",
+      "invader_short": "G. roeseli",
+      "habitat": "Rivers, France",
+      "place": "15 rivers in Burgundy, France",
+      "enemies": "Thorny-headed worms (acanthocephalans)",
+      "sub_hypotheses": [
+        "community",
+        "impact"
+      ],
+      "compared_against": [
+        "Native neighbours"
+      ],
+      "measures": [
+        "Infection rate (prevalence)",
+        "Parasites per host (abundance)",
+        "Harm and resistance"
+      ],
+      "verdict": "partial",
+      "verdict_label": "Partly supports",
+      "stamp": "Case open",
+      "one_liner": "The invader is not less infected than its native relatives, but it seems to suffer less from the parasite, and some hidden native lineages do just as well.",
+      "H": {
+        "plain": "The invader should be less vulnerable to local parasites than native amphipods: less infected, and less likely to die from infection. Because the 'native amphipod' is really several hidden lineages, the answer may differ lineage by lineage.",
+        "detail": "The paper's title asks the question directly: are native hosts always losing?",
+        "quote": "the invader should be less vulnerable than native amphipod MOTUs",
+        "evidence": [
+          {
+            "text": "Predictions about invader vs native lineages",
+            "loc": "1. Introduction",
+            "page": "Section 1",
+            "anchor": ""
+          }
+        ]
+      },
+      "O": {
+        "plain": "7,261 amphipods from 15 rivers were dissected, their parasites counted and each native animal assigned to its hidden lineage by DNA. Infection rate and load were compared; harm was inferred from body size, and resistance from how many uninfected animals had probably met the parasite.",
+        "items": [
+          {
+            "measure": "Infection rate",
+            "glossary": "prevalence",
+            "detail": "Share of infected amphipods per lineage and site, per parasite species and combined (mixed-effects GLM, river as random effect).",
+            "loc": "2.3, 2.4; Fig. 2",
+            "page": "Fig. 2",
+            "anchor": "#fig2"
+          },
+          {
+            "measure": "Parasites per host",
+            "glossary": "abundance",
+            "detail": "Mean number of worms per amphipod per lineage.",
+            "loc": "2.3, 2.4; Fig. 3",
+            "page": "Fig. 3",
+            "anchor": "#fig3"
+          },
+          {
+            "measure": "Death caused by parasites",
+            "glossary": "parasite-induced mortality",
+            "detail": "If infected animals die young, parasite counts rise then fall with body size (a bell curve). A curve that keeps rising means no detectable mortality. Polynomial mixed model, lineage x size.",
+            "loc": "2.4; Fig. 4; Table 1",
+            "page": "Fig. 4, Table 1",
+            "anchor": "#fig4"
+          },
+          {
+            "measure": "Resistance after contact",
+            "glossary": null,
+            "detail": "Zero-inflated model separating 'never met the parasite' from 'met it but stayed uninfected'.",
+            "loc": "2.4; Table 2",
+            "page": "Table 2",
+            "anchor": "#tbl2"
+          }
+        ]
+      },
+      "C": {
+        "plain": "Not a fish this time: a small crustacean. The 'native' side turns out to be several look-alike genetic lineages, and the parasites are worms whose larvae live in amphipods and whose adults live in fish.",
+        "items": [
+          {
+            "label": "Where and when",
+            "text": "15 rivers in Burgundy, France, each sampled once in autumn 2010 by kick-net.",
+            "loc": "2.1 Field sampling",
+            "page": "Section 2.1",
+            "anchor": ""
+          },
+          {
+            "label": "Hosts",
+            "text": "The invasive Gammarus roeseli and native Gammarus fossarum / G. pulex, split by DNA into separate hidden lineages (MOTUs).",
+            "loc": "2.2; Fig. 1",
+            "page": "Fig. 1",
+            "anchor": "#fig1"
+          },
+          {
+            "label": "Enemies",
+            "text": "Three acanthocephalans: Pomphorhynchus laevis, P. tereticollis and Polymorphus minutus.",
+            "loc": "2.1-2.2",
+            "page": "Section 2",
+            "anchor": ""
+          },
+          {
+            "label": "Why it matters",
+            "text": "Hidden diversity on the native side means 'native vs invader' is really many comparisons, and the outcome differs between them.",
+            "loc": "4. Discussion",
+            "page": "Section 4",
+            "anchor": ""
+          }
+        ]
+      },
+      "E": {
+        "plain": "Partial support. On infection rate, the invader sat in the middle of the pack. On harm, it showed no sign of parasite-caused death while most native lineages did, and it resisted infection well. But two native lineages matched it.",
+        "items": [
+          {
+            "finding": "Infection rate differed among lineages (P < 0.001). G. roeseli was less infected than 4 native lineages, similar to 2 and more infected than 1.",
+            "loc": "3. Results; Fig. 2",
+            "page": "Fig. 2",
+            "anchor": "#fig2",
+            "direction": "against"
+          },
+          {
+            "finding": "No sign of parasite-induced mortality in G. roeseli (parasite load kept rising with size); bell-shaped curves, consistent with mortality, in 5 native lineages.",
+            "loc": "3. Results; Fig. 4; Table 1",
+            "page": "Fig. 4, Table 1",
+            "anchor": "#fig4",
+            "direction": "supports"
+          },
+          {
+            "finding": "Low probability of 'never met the parasite' in G. roeseli (0.07), suggesting it resists infection after contact.",
+            "loc": "3. Results; Table 2",
+            "page": "Table 2",
+            "anchor": "#tbl2",
+            "direction": "supports"
+          },
+          {
+            "finding": "Native lineages Gf-III and Gf-VIII showed no parasite-induced mortality either, and Gf-VIII resisted infection about as well as the invader.",
+            "loc": "3. Results; 4. Discussion",
+            "page": "Fig. 4, Table 2",
+            "anchor": "#fig4",
+            "direction": "against"
+          }
+        ],
+        "quote": "Are native hosts always losing?",
+        "quote_loc": "Title",
+        "caveats": [
+          "One sampling round (autumn 2010), so stability over time was not tested.",
+          "Mortality is inferred from size patterns, not observed; whether deaths come from the parasite directly or from predation on manipulated hosts was not tested.",
+          "Effects on long-term coexistence cannot be concluded."
+        ]
+      },
+      "exhibit": {
+        "type": "toggle",
+        "title": "Exhibit C: Same animals, two questions",
+        "lineup": [
+          {
+            "name": "Gf-II",
+            "infection": "more",
+            "mortality": true
+          },
+          {
+            "name": "Gf-III",
+            "infection": "more",
+            "mortality": false
+          },
+          {
+            "name": "Gf-VI",
+            "infection": "more",
+            "mortality": true
+          },
+          {
+            "name": "Gf-VIII",
+            "infection": "more",
+            "mortality": false
+          },
+          {
+            "name": "Gf-I",
+            "infection": "similar",
+            "mortality": true
+          },
+          {
+            "name": "Gf-VII",
+            "infection": "similar",
+            "mortality": true
+          },
+          {
+            "name": "Gp-D",
+            "infection": "less",
+            "mortality": true
+          }
+        ],
+        "note": "Infection: each native lineage compared with G. roeseli (Fig. 2, combined parasites). Mortality: bell-shaped vs rising parasite-size curve (Fig. 4, Table 1). Curves in this exhibit are schematic.",
+        "loc": "Fig. 2; Fig. 4; Table 1"
+      },
+      "differs": "Also compares the invader with native neighbours, but measures harm and resistance, not just counts. 'Less infected' and 'less harmed' turn out to give different answers, and the native side is not one species but several."
+    }
+  ],
+  "differences": [
+    {
+      "kind": "meaning",
+      "title": "Compared against what?",
+      "text": "Case 001 compares dace with dace back home (biogeographic). Cases 002 and 003 compare the invader with native neighbours (community). These are different hypotheses: an invader can lose enemies from home yet carry as many as its rivals, or carry fewer than its rivals without having lost any.",
+      "studies": [
+        "dace",
+        "goby",
+        "amphipod"
+      ]
+    },
+    {
+      "kind": "meaning",
+      "title": "Fewer enemies, or less harm?",
+      "text": "Cases 001 and 002 count enemies. Case 003 asks whether enemies hurt the invader less. 'Release' from parasites that do little harm would not help the invader, so this is a genuinely different claim, not just a different ruler.",
+      "studies": [
+        "amphipod"
+      ]
+    },
+    {
+      "kind": "meaning",
+      "title": "Does release last?",
+      "text": "Cases 001 and 002 both add time, but disagree: Irish dace stay nearly parasite-free after 120+ years, while gobies more than doubled their parasite kinds in 15. Tierney et al. point out this contrast themselves (p. 6). Context may explain it: Ireland has no native cyprinids, so few local parasites suit dace.",
+      "studies": [
+        "dace",
+        "goby"
+      ]
+    },
+    {
+      "kind": "measurement",
+      "title": "Kinds, counts or rates?",
+      "text": "Richness (how many kinds), abundance (how many worms) and prevalence (how many hosts infected) are different rulers for the same idea, 'fewer enemies'. Case 002 shows them agreeing; case 001 shows prevalence and intensity disagreeing for one parasite.",
+      "studies": [
+        "dace",
+        "goby"
+      ]
+    },
+    {
+      "kind": "measurement",
+      "title": "Literature vs field vs genetics",
+      "text": "Case 001 partly relies on published checklists from other countries; case 002 on its own dissections plus a re-sampled 1994 survey; case 003 on dissections plus DNA identification. Each method has its own blind spots (sampling effort, missing raw data, single snapshot).",
+      "studies": [
+        "dace",
+        "goby",
+        "amphipod"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A colleague says 'enemy release is permanent'. Which case file is your strongest counter-evidence?",
+      "options": [
+        "001 Dace",
+        "002 Round goby",
+        "003 Amphipods"
+      ],
+      "answer": 1,
+      "why": "In Lake St. Clair the goby went from 6 to 15 parasite kinds in 15 years. (Case 001 actually points the other way: dace stayed parasite-poor for 120+ years.)"
+    },
+    {
+      "q": "Which case file tests whether parasites harm the invader less, not just whether it has fewer?",
+      "options": [
+        "001 Dace",
+        "002 Round goby",
+        "003 Amphipods"
+      ],
+      "answer": 2,
+      "why": "Case 003 uses body-size patterns to detect parasite-induced death and models resistance after contact."
+    },
+    {
+      "q": "Case 001 and case 002 both report 'fewer parasites'. What is the key difference?",
+      "options": [
+        "They used different parasite species",
+        "001 compares with the home range, 002 with native neighbours",
+        "001 studied a lake, 002 a river"
+      ],
+      "answer": 1,
+      "why": "Same direction, different comparison baseline: biogeographic vs community. That is a difference in meaning, not just in measurement."
+    }
+  ]
+}

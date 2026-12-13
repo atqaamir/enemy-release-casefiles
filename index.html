@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enemy Release: Three Case Files</title>
+  <meta name="description" content="Interactive comparison of how three freshwater studies interpret, operationalize and test the enemy release hypothesis (H-O-C-E framework).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Special+Elite&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9a55c'/><text x='16' y='22' font-size='16' text-anchor='middle' font-family='monospace' fill='%232b2418'>ER</text></svg>">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">ER</span>
+      <span class="brand-text"><strong>Enemy Release</strong><span>Three case files from freshwater ecology</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-route="home">Overview</a>
+      <a href="#/case/dace" data-route="dace">Case 001</a>
+      <a href="#/case/goby" data-route="goby">Case 002</a>
+      <a href="#/case/amphipod" data-route="amphipod">Case 003</a>
+      <a href="#/briefing" data-route="briefing">Briefing</a>
+      <a href="#/method" data-route="method">Method</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p class="loading">Loading case files…</p>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer-inner">
+      <button class="drawer-close" aria-label="Close source panel">×</button>
+      <p class="drawer-kicker">Exhibit source</p>
+      <h2 id="drawer-title"></h2>
+      <div id="drawer-body"></div>
+    </div>
+  </aside>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+
+  <footer class="footer">
+    <p>Built for the EcoAIRE screening task (TIB, Ref. 44/2026). All findings are extracted from the three cited publications; every statement links to its page, figure or table. <a href="#/method">Method and sources</a> · <a href="data/studies.json">Extracted data (JSON)</a></p>
+  </footer>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
