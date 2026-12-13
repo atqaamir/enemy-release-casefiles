@@ -131,7 +131,7 @@
         <div>
           <p class="kicker">One hypothesis · three freshwater studies</p>
           <h1>Do invaders win because they left their enemies behind?</h1>
-          <p class="lede">Three studies of rivers and lakes put the same idea to the test. They share a name but ask different questions, measure different things and reach different verdicts. Compare them side by side here, or open a case file for the full story.</p>
+          <p class="lede">Some animals and plants moved by people take over their new home. The <strong>enemy release hypothesis</strong> says they succeed because they left their parasites and predators behind: with fewer enemies holding them back, they can grow, spread and outcompete local species. Three studies of rivers and lakes put this idea to the test. They share a name but ask different questions, measure different things and reach different verdicts.</p>
           <svg class="hypo-mini" viewBox="0 0 320 70" aria-hidden="true">
             <text x="4" y="12" fill="#8a7f69" font-size="10" font-family="Special Elite">HOME</text>
             <text x="262" y="12" fill="#8a7f69" font-size="10" font-family="Special Elite">NEW PLACE</text>
