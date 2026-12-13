@@ -282,21 +282,34 @@
     const colTag = ["Biogeographic", "Community"];
     const rows = ["Fewer enemies", "Less harm from enemies"];
     const rowSub = ["counts: kinds, worms, % infected", "deaths, resistance"];
+    const colTip = [
+      "Biogeographic comparison: does the invader carry fewer enemies in its new range than the same species does back in its native range? Example: Irish dace vs. dace in Britain and mainland Europe.",
+      "Community comparison: does the invader carry fewer enemies than the native species it lives and competes with today? Example: round goby vs. native logperch in the same river."];
+    const rowTip = [
+      "Release as fewer enemies: tested by counting parasites, i.e. how many kinds, how many worms per host, or what share of animals is infected.",
+      "Release as less harm: the invader may still get infected, but suffers less from it, e.g. fewer parasite-caused deaths or better resistance. Fewer enemies only matter if they would have hurt the invader."];
+    const emptyTip = "This version would compare how much enemies harm the invader at home vs. in its new range, e.g. survival of infected fish in both ranges. None of the three studies measured this.";
     let cells = "";
     rows.forEach((r, ri) => {
-      cells += `<div class="mm-row"><strong>${r}</strong><span>${rowSub[ri]}</span></div>`;
+      cells += `<div class="mm-row" data-tip="${esc(rowTip[ri])}"><strong>${r}</strong><span>${rowSub[ri]}</span></div>`;
       cols.forEach((c, ci) => {
         const chips = MAP_CHIPS.map((ch, i) => ({ ...ch, i })).filter((ch) => ch.col === ci && ch.row === ri);
-        cells += `<div class="mm-cell">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}">
+        cells += `<div class="mm-cell">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""} Click for the source.`)}">
             <span class="mm-case">${s.case_no} ${esc(s.invader_short)}${ch.clock ? ' <span class="clock" title="also tests time">⏱</span>' : ""}</span>
             <span class="mm-res ${ch.res}">${ch.resLabel}</span></button>`; }).join("")
-          : `<p class="mm-empty">Not tested by these three studies.<br><small>Would an invader suffer less from enemies than it did at home?</small></p>`}</div>`;
+          : `<p class="mm-empty" data-tip="${esc(emptyTip)}">Not tested by these three studies.<br><small>Would an invader suffer less from enemies than it did at home?</small></p>`}</div>`;
       });
     });
     return `<div class="mm"><div class="mm-corner">Compared with…<br><small>(meaning)</small></div>
-      ${cols.map((c, i) => `<div class="mm-head">${c}<span class="pill">${colTag[i]}</span></div>`).join("")}${cells}</div>`;
+      ${cols.map((c, i) => `<div class="mm-head" data-tip="${esc(colTip[i])}">${c}<span class="pill">${colTag[i]}</span></div>`).join("")}${cells}</div>`;
   }
   function initMap() {
+    const tip = $("#tip");
+    $$("#map-section [data-tip]").forEach((el) => {
+      el.addEventListener("mouseenter", () => { tip.textContent = el.dataset.tip; tip.hidden = false; });
+      el.addEventListener("mousemove", (e) => { tip.style.left = Math.min(window.innerWidth - 300, e.clientX + 14) + "px"; tip.style.top = e.clientY + 16 + "px"; });
+      el.addEventListener("mouseleave", () => (tip.hidden = true));
+    });
     $$(".mm-chip").forEach((b) => b.addEventListener("click", () => {
       $$(".mm-chip").forEach((x) => x.classList.remove("on"));
       b.classList.add("on");
