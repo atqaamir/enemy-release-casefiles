@@ -412,3 +412,5 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 @media (max-width: 700px) { .stack-row { grid-template-columns: 1fr; gap: .25rem; } .stack-n { text-align: left; } }
 #map-section .code { cursor: help; } #map-section .code:hover { background: var(--manila-dark); color: var(--ink); }
 .mm-tags { display: inline-flex; gap: .35rem; align-items: center; white-space: nowrap; }
+.li { position: relative; padding-left: .85rem; }
+.li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--ink-3)); }
