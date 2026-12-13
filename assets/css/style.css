@@ -80,6 +80,33 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 .hypo-card .kicker { color: var(--manila-dark); }
 .hypo-card blockquote { margin: 0 0 .8rem; font: 1.2rem/1.45 var(--serif); }
 .hypo-card small { color: #cbbf9f; font-size: .78rem; }
+.hypo-card .hypo-name { font: 600 1.45rem/1.2 var(--serif); color: #fff; margin-bottom: .5rem; }
+.hypo-card .hypo-plain { font-size: .95rem; color: #eee4cc; }
+.hypo-card .hypo-mini { width: 100%; height: auto; margin-top: .2rem; }
+.hypo-card blockquote { font-size: 1.02rem; }
+
+/* data lab */
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.chart { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); }
+.chart h3 { font-size: .98rem; margin-bottom: .2rem; }
+.chart .sub { font-size: .8rem; color: var(--ink-3); margin: 0 0 .6rem; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart svg text { font: 11px var(--sans); fill: var(--ink-2); }
+.chart svg .axis { stroke: #c9bfa6; }
+.chart svg .grid { stroke: #ece4d2; }
+.chart .foot { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: .6rem; font-size: .78rem; color: var(--ink-3); }
+.chart .dl { font-size: .76rem; border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: .15rem .5rem; cursor: pointer; }
+.chart.wide { grid-column: 1 / -1; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.tbl th, .tbl td { text-align: left; padding: .5rem .55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font: 500 .74rem var(--sans); color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.heat td.cell { text-align: center; width: 18%; }
+.heat .h0 { color: #c9bfa6; } .heat .h1 { background: #f0e5c9; } .heat .h2 { background: #d9b968; font-weight: 600; }
+.legend-inline { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .8rem; color: var(--ink-2); margin: .3rem 0 .5rem; }
+.legend-inline span { display: inline-flex; align-items: center; gap: .35rem; }
+.legend-inline i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.lab-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; align-items: end; }
+@media (max-width: 900px) { .lab-grid, .lab-intro { grid-template-columns: 1fr; } .chart.wide { grid-column: auto; } .tbl-wrap { overflow-x: auto; } }
 .hypo-card a { color: #f0dca8; }
 
 /* case cards */

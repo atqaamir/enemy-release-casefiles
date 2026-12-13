@@ -728,5 +728,421 @@
       "answer": 1,
       "why": "Same direction, different comparison baseline: biogeographic vs community. That is a difference in meaning, not just in measurement."
     }
-  ]
+  ],
+  "datalab": {
+    "design": [
+      {
+        "study": "dace",
+        "design": "Field survey (space-for-time: invasion core vs front) + systematic literature review",
+        "hosts": "287 dace (front 168, core 119)",
+        "sites": "2 rivers, 5 subsites",
+        "period": "Jul-Aug 2015 and 2017",
+        "stats": "Binomial and negative-binomial GLMMs (glmmTMB): region + length fixed, subsite + year random; Brillouin and Simpson indices",
+        "review": "443 records, 109 helminth species, 20 countries",
+        "ref": {
+          "loc": "Materials and methods; Results",
+          "page": "pp. 2-4"
+        }
+      },
+      {
+        "study": "goby",
+        "design": "Comparative field survey (invader vs 2 natives) + historical resurvey (1994 vs 2009)",
+        "hosts": "267 fish incl. 90 gobies (St. Lawrence); 42 gobies 2009 vs 62 in 1994 (Lake St. Clair)",
+        "sites": "3 river sites; 4 lake stations",
+        "period": "2006-2009",
+        "stats": "Two- and one-way ANOVA on normal-score ranks, Tukey-Kramer; nonparametric correlation with condition factor; t-tests for 1994 vs 2009 (SAS 9.1.3)",
+        "review": "1994 values derived from published summary (Muzzall et al. 1995)",
+        "ref": {
+          "loc": "Materials and methods",
+          "page": "pp. 369-372"
+        }
+      },
+      {
+        "study": "amphipod",
+        "design": "Field survey with molecular (COI PCR-RFLP) lineage assignment",
+        "hosts": "7,261 amphipods",
+        "sites": "15 rivers",
+        "period": "Autumn 2010, one visit per river",
+        "stats": "Mixed-effects GLMs (prevalence logit, abundance log; river random); Poisson polynomial mixed model (lineage x size); zero-inflated negative binomial",
+        "review": "-",
+        "ref": {
+          "loc": "2. Materials and methods",
+          "page": "Sections 2.1-2.4",
+          "anchor": ""
+        }
+      }
+    ],
+    "variables": [
+      {
+        "var": "Parasite richness (kinds)",
+        "dace": 2,
+        "goby": 2,
+        "amphipod": 0
+      },
+      {
+        "var": "Diversity indices (Brillouin, Simpson)",
+        "dace": 1,
+        "goby": 0,
+        "amphipod": 0
+      },
+      {
+        "var": "Prevalence (% infected)",
+        "dace": 2,
+        "goby": 1,
+        "amphipod": 2
+      },
+      {
+        "var": "Abundance (worms per host)",
+        "dace": 0,
+        "goby": 2,
+        "amphipod": 1
+      },
+      {
+        "var": "Intensity (worms per infected host)",
+        "dace": 1,
+        "goby": 0,
+        "amphipod": 0
+      },
+      {
+        "var": "Body condition",
+        "dace": 0,
+        "goby": 1,
+        "amphipod": 0
+      },
+      {
+        "var": "Parasite-induced mortality",
+        "dace": 0,
+        "goby": 0,
+        "amphipod": 2
+      },
+      {
+        "var": "Resistance after contact",
+        "dace": 0,
+        "goby": 0,
+        "amphipod": 2
+      },
+      {
+        "var": "Native-range comparison",
+        "dace": 2,
+        "goby": 0,
+        "amphipod": 0
+      },
+      {
+        "var": "Native-species comparison",
+        "dace": 0,
+        "goby": 2,
+        "amphipod": 2
+      },
+      {
+        "var": "Temporal / invasion-age comparison",
+        "dace": 2,
+        "goby": 2,
+        "amphipod": 0
+      }
+    ],
+    "dace_prev": {
+      "title": "Pomphorhynchus tereticollis prevalence in dace, % with 95% CI",
+      "ref": {
+        "loc": "Table 3",
+        "page": "p. 5 (Table 3)"
+      },
+      "rows": [
+        {
+          "g": "Front 2015",
+          "n": 81,
+          "v": 3.7,
+          "lo": 1,
+          "hi": 10
+        },
+        {
+          "g": "Front 2017",
+          "n": 87,
+          "v": 0,
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "g": "Core 2015",
+          "n": 71,
+          "v": 26.8,
+          "lo": 16,
+          "hi": 39
+        },
+        {
+          "g": "Core 2017",
+          "n": 48,
+          "v": 52.1,
+          "lo": 37,
+          "hi": 67
+        }
+      ]
+    },
+    "dace_rich": {
+      "title": "Mean helminth taxa per dace (± SD)",
+      "ref": {
+        "loc": "Table 2",
+        "page": "p. 4 (Table 2)"
+      },
+      "rows": [
+        {
+          "g": "Front 2015",
+          "n": 81,
+          "v": 0.04,
+          "sd": 0.19
+        },
+        {
+          "g": "Front 2017",
+          "n": 87,
+          "v": 0,
+          "sd": 0
+        },
+        {
+          "g": "Core 2015",
+          "n": 71,
+          "v": 0.35,
+          "sd": 0.54
+        },
+        {
+          "g": "Core 2017",
+          "n": 48,
+          "v": 0.54,
+          "sd": 0.54
+        }
+      ]
+    },
+    "goby_prev": {
+      "title": "Share of fish infected with at least one helminth (%)",
+      "ref": {
+        "loc": "Results",
+        "page": "p. 373"
+      },
+      "sites": [
+        "Sorel",
+        "Îlet Vert",
+        "Îles de la Paix"
+      ],
+      "series": [
+        {
+          "name": "Round goby",
+          "v": [
+            47,
+            73,
+            47
+          ],
+          "invader": true
+        },
+        {
+          "name": "Logperch",
+          "v": [
+            100,
+            100,
+            96
+          ]
+        },
+        {
+          "name": "Spottail shiner",
+          "v": [
+            97,
+            100,
+            97
+          ]
+        }
+      ]
+    },
+    "goby_k": {
+      "title": "Fulton's condition factor K (mean)",
+      "ref": {
+        "loc": "Table 1",
+        "page": "p. 372 (Table 1)"
+      },
+      "sites": [
+        "Sorel",
+        "Îlet Vert",
+        "Îles de la Paix"
+      ],
+      "series": [
+        {
+          "name": "Round goby",
+          "v": [
+            2.47,
+            2.63,
+            2.32
+          ],
+          "invader": true
+        },
+        {
+          "name": "Logperch",
+          "v": [
+            1.28,
+            1.39,
+            1.42
+          ]
+        },
+        {
+          "name": "Spottail shiner",
+          "v": [
+            1.69,
+            1.76,
+            1.5
+          ]
+        }
+      ]
+    },
+    "goby_taxa": {
+      "title": "Lake St. Clair: prevalence (%) of each helminth taxon in round goby, 1994 vs 2009",
+      "ref": {
+        "loc": "Table 3",
+        "page": "p. 378 (Table 3)"
+      },
+      "rows": [
+        [
+          "Diplostomum spp.",
+          89,
+          93
+        ],
+        [
+          "Non id. nematode",
+          null,
+          43
+        ],
+        [
+          "Cucullanus sp.",
+          null,
+          38
+        ],
+        [
+          "N. tenellus",
+          null,
+          33
+        ],
+        [
+          "Raphidascaris acus",
+          null,
+          24
+        ],
+        [
+          "Paraquimperia tenerrima",
+          null,
+          23
+        ],
+        [
+          "Rhabdochona decaturensis",
+          21,
+          null
+        ],
+        [
+          "Anisakidae gen. sp.",
+          null,
+          12
+        ],
+        [
+          "Neochasmus sp.",
+          null,
+          10
+        ],
+        [
+          "Spiroxys sp.",
+          5,
+          null
+        ],
+        [
+          "Leptorhynchoides thecatus",
+          2,
+          5
+        ],
+        [
+          "Bucephalidae gen. sp.",
+          null,
+          5
+        ],
+        [
+          "Digenea gen. sp.",
+          null,
+          5
+        ],
+        [
+          "Non id. cestode",
+          null,
+          5
+        ],
+        [
+          "Eustrongylides tubifex",
+          2,
+          null
+        ],
+        [
+          "Spinitectus sp.",
+          2,
+          null
+        ],
+        [
+          "Azygia sp.",
+          null,
+          2
+        ],
+        [
+          "Neoechinorhynchus sp.",
+          null,
+          2
+        ],
+        [
+          "Paracuaria adunca",
+          null,
+          2
+        ]
+      ]
+    },
+    "amph_zero": {
+      "title": "Probability that an uninfected amphipod never met the parasite (false zero)",
+      "ref": {
+        "loc": "Table 2",
+        "page": "Table 2",
+        "anchor": "#tbl2"
+      },
+      "note": "Low values mean uninfected animals had probably been exposed, i.e. they resisted infection. Only Gp-D differs significantly from zero (P < 0.001).",
+      "rows": [
+        {
+          "g": "Gp-D",
+          "v": 0.87,
+          "p": "<0.001"
+        },
+        {
+          "g": "Gf-I",
+          "v": 0.54,
+          "p": "0.73"
+        },
+        {
+          "g": "Gf-III",
+          "v": 0.49,
+          "p": "0.94"
+        },
+        {
+          "g": "Gf-II",
+          "v": 0.34,
+          "p": "0.32"
+        },
+        {
+          "g": "Gf-VI",
+          "v": 0.17,
+          "p": "0.34"
+        },
+        {
+          "g": "Gf-VII",
+          "v": 0.08,
+          "p": "0.75"
+        },
+        {
+          "g": "G. roeseli",
+          "v": 0.07,
+          "p": "0.46",
+          "invader": true
+        },
+        {
+          "g": "Gf-VIII",
+          "v": 0.0,
+          "p": "0.99"
+        }
+      ]
+    }
+  }
 }

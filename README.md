@@ -12,14 +12,17 @@ An interactive comparison of how three freshwater studies interpret, operational
 |---|---|
 | **Overview** (dashboard) | Three case cards; H-O-C-E lens switcher lining up the studies on one question; a flow diagram (Sankey-style) tracing each study from *comparison baseline* (meaning) to *measures* (measurement) to *verdict*; meaning-vs-measurement explanations; a verdict scale; three self-check questions. |
 | **Case files 001-003** | One per study, in six steps: The case → The claim (H) → The method (O) → The scene (C) → The verdict (E) → Cross-examination. Each has an interactive exhibit. |
+| **Data lab** | The research view: study designs (samples, sites, statistics), an operationalization matrix, and key results re-plotted from the papers' tables (95% CIs, ± SD, 1994 vs 2009 per-taxon prevalence, zero-inflation estimates), each downloadable as CSV. |
 | **Briefing** | A two-minute introduction to enemy release, its narrower sub-hypotheses and the H-O-C-E lenses, for non-specialists. |
 | **Method** | Selection, extraction and classification approach, with full references. |
 
 Every statement carries a **§ source button** giving the section and page, table or figure, and linking to the paper (to the exact figure or table anchor where the publisher allows).
 
-| Case file | Comparison through the H-O-C-E lens | Flow diagram |
+| Case file | Interactive exhibit | Flow diagram |
 |---|---|---|
 | ![Case file](docs/screenshots/case-goby-verdict.png) | ![Exhibit](docs/screenshots/exhibit-amphipod.png) | ![Sankey](docs/screenshots/sankey.png) |
+
+![Data lab](docs/screenshots/data-lab.png)
 
 ## The hypothesis and the three publications
 
@@ -48,7 +51,7 @@ Background references: Enders, M. et al. (2020) *Global Ecology and Biogeography
 5. **Verdict scale.** A qualitative placement based on each paper's reported results, not a computed effect size.
 6. **Visualization.** A static, client-side app: a dashboard for quick comparison, plus one case file per study for depth. The flow diagram uses equal band widths: paths, not quantities, carry the information.
 
-**Limitations.** Three studies illustrate the range of interpretations; they are not a systematic review. Page references for case 003 point to section, figure and table numbers in the open-access PubMed Central version. One value (the Nordic count in Tierney et al. Fig. 1, ≈27) is read from a bar chart. The four sub-hypothesis labels are a plain-language simplification of the published hierarchy.
+**Limitations.** Three studies illustrate the range of interpretations; they are not a systematic review. Page references for case 003 point to section, figure and table numbers in the open-access PubMed Central version. One value (the Nordic count in Tierney et al. Fig. 1, ≈27) is read from a bar chart. Data-lab values are transcribed from published tables, not re-analysed from raw data. The four sub-hypothesis labels are a plain-language simplification of the published hierarchy.
 
 ## Extracted material
 
@@ -71,7 +74,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ```
 index.html              app shell
 assets/css/style.css    styles
-assets/js/app.js        routing, dashboard, case files, exhibits, flow diagram
+assets/js/app.js        routing, dashboard, case files, exhibits, flow diagram, data lab charts
 data/studies.json       extracted H-O-C-E data with source locations
 docs/screenshots/       interface screenshots
 ```

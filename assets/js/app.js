@@ -116,6 +116,7 @@
     if (page === "case" && study(arg)) { renderCase(arg, step); key = arg; }
     else if (page === "briefing") { renderBriefing(); key = "briefing"; }
     else if (page === "method") { renderMethod(); key = "method"; }
+    else if (page === "lab") { renderLab(); key = "lab"; }
     else renderHome();
     const active = $(`.nav a[data-route="${key}"]`);
     if (active) active.classList.add("active");
@@ -130,16 +131,27 @@
         <div>
           <p class="kicker">One hypothesis · three freshwater studies</p>
           <h1>Do invaders win because they left their enemies behind?</h1>
-          <p class="lede">Three studies of rivers and lakes test the <strong>enemy release hypothesis</strong>. They use the same name but compare against different things, measure different things and reach different verdicts. This overview puts them side by side; each case file tells the full story.</p>
+          <p class="lede">Some animals and plants moved to new places by people take over. One popular explanation, the <strong>enemy release hypothesis</strong>, says they succeed because they left their parasites and predators behind. Three studies of rivers and lakes tested this idea. They use the same name but compare against different things, measure different things and reach different verdicts. This overview puts them side by side; each case file tells the full story.</p>
           <div class="hero-actions">
             <a class="btn" href="#/briefing">New to this? 2-minute briefing</a>
             <a class="btn ghost" href="#sankey-section">Jump to the comparison</a>
           </div>
         </div>
         <div class="hypo-card">
-          <p class="kicker">The hypothesis</p>
+          <p class="kicker">What is being tested</p>
+          <h2 class="hypo-name">The enemy release hypothesis</h2>
+          <p class="hypo-plain">${esc(H.plain)}</p>
+          <svg class="hypo-mini" viewBox="0 0 320 70" aria-hidden="true">
+            <text x="4" y="12" fill="#cbbf9f" font-size="10" font-family="Special Elite">HOME</text>
+            <text x="262" y="12" fill="#cbbf9f" font-size="10" font-family="Special Elite">NEW PLACE</text>
+            <g transform="translate(40,42)"><ellipse rx="22" ry="10" fill="#4fb3a0"/><path d="M20 0 L32 -9 L32 9 Z" fill="#4fb3a0"/>${[[-10,-17],[4,-19],[-18,14],[8,16],[22,-14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#e07a5f"/>`).join("")}</g>
+            <path d="M90 42 H220" stroke="#c9a55c" stroke-dasharray="4 4" fill="none"/><path d="M214 37 L222 42 L214 47" stroke="#c9a55c" fill="none"/>
+            <g transform="translate(272,42)"><ellipse rx="22" ry="10" fill="#4fb3a0"/><path d="M20 0 L32 -9 L32 9 Z" fill="#4fb3a0"/><circle cx="2" cy="-17" r="3.5" fill="#e07a5f"/></g>
+            <text x="155" y="64" fill="#cbbf9f" font-size="10" text-anchor="middle" font-family="Inter">red dots = parasites (enemies)</text>
+          </svg>
+          <p class="kicker" style="margin-top:.8rem">Formal definition</p>
           <blockquote>“${esc(H.network_definition)}”</blockquote>
-          <small>Definition used in the invasion-biology hypothesis network: <a href="${esc(H.network_definition_url)}" target="_blank" rel="noopener">${esc(H.network_definition_source)}</a></small>
+          <small>Hypothesis “Enemy release (ER)” in the invasion-biology hypothesis network (Hi Knowledge): <a href="${esc(H.network_definition_url)}" target="_blank" rel="noopener">${esc(H.network_definition_source)}</a></small>
         </div>
       </section>
 
@@ -630,6 +642,140 @@
         <li>Heger, T. et al. (2024). Hypothesis Description: Enemy Release Hypothesis. Research Ideas and Outcomes 10, e107393. <a href="https://doi.org/10.3897/rio.10.e107393" target="_blank" rel="noopener">10.3897/rio.10.e107393</a></li></ol>
       <p>See the repository README for the full methodology and the disclosure of AI-assisted tools.</p>
     </article>`;
+  }
+
+  /* ---------- DATA LAB ---------- */
+  const SVGW = 520;
+  function axisY(h, top, bottom, max, ticks, fmt, left) {
+    let s = "";
+    for (let i = 0; i <= ticks; i++) {
+      const v = (max / ticks) * i, y = bottom - ((bottom - top) * v) / max;
+      s += `<line class="grid" x1="${left}" x2="${SVGW - 10}" y1="${y}" y2="${y}"/><text x="${left - 6}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`;
+    }
+    return s + `<line class="axis" x1="${left}" x2="${left}" y1="${top}" y2="${bottom}"/>`;
+  }
+  function groupedBars(cats, series, max, opts = {}) {
+    const H = 250, top = 14, bottom = 205, left = 44, inner = SVGW - left - 14;
+    const gw = inner / cats.length, bw = Math.min(34, (gw - 20) / series.length);
+    let s = axisY(H, top, bottom, max, 4, opts.fmt || ((v) => v), left);
+    cats.forEach((c, ci) => {
+      const gx = left + ci * gw + (gw - bw * series.length) / 2;
+      series.forEach((se, si) => {
+        const v = se.v[ci], x = gx + si * bw, y = bottom - ((bottom - top) * v) / max;
+        s += `<rect x="${x + 2}" y="${y}" width="${bw - 4}" height="${bottom - y}" rx="3" fill="${se.color}"><title>${esc(se.name)} · ${esc(c)}: ${v}</title></rect>`;
+        s += `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" style="font-size:10px">${v}</text>`;
+      });
+      s += `<text x="${left + ci * gw + gw / 2}" y="${bottom + 16}" text-anchor="middle">${esc(c)}</text>`;
+    });
+    if (opts.ylab) s += `<text x="12" y="${top + 4}" style="font-size:10px">${esc(opts.ylab)}</text>`;
+    return `<svg viewBox="0 0 ${SVGW} ${H}" role="img">${s}</svg>`;
+  }
+  function legend(series) {
+    return `<div class="legend-inline">${series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>`;
+  }
+  function dotCI(rows, max) {
+    const H = 230, top = 14, bottom = 180, left = 44, inner = SVGW - left - 14, gw = inner / rows.length;
+    let s = axisY(H, top, bottom, max, 4, (v) => v + "%", left);
+    rows.forEach((r, i) => {
+      const x = left + i * gw + gw / 2, Y = (v) => bottom - ((bottom - top) * v) / max;
+      const col = r.g.startsWith("Core") ? COLORS.dace : "#8fc7bb";
+      s += `<line x1="${x}" x2="${x}" y1="${Y(r.hi)}" y2="${Y(r.lo)}" stroke="${col}" stroke-width="2"/>`;
+      s += `<line x1="${x - 8}" x2="${x + 8}" y1="${Y(r.hi)}" y2="${Y(r.hi)}" stroke="${col}" stroke-width="2"/><line x1="${x - 8}" x2="${x + 8}" y1="${Y(r.lo)}" y2="${Y(r.lo)}" stroke="${col}" stroke-width="2"/>`;
+      s += `<circle cx="${x}" cy="${Y(r.v)}" r="6" fill="${col}"><title>${esc(r.g)}: ${r.v}% (95% CI ${r.lo}-${r.hi})</title></circle>`;
+      s += `<text x="${x + 12}" y="${Y(r.v) + 4}">${r.v}%</text>`;
+      s += `<text x="${x}" y="${bottom + 16}" text-anchor="middle">${esc(r.g)}</text><text x="${x}" y="${bottom + 30}" text-anchor="middle" style="font-size:10px;fill:#8a7f69">n = ${r.n} fish</text>`;
+    });
+    return `<svg viewBox="0 0 ${SVGW} ${H}" role="img">${s}</svg>`;
+  }
+  function barsSD(rows, max) {
+    const H = 230, top = 14, bottom = 180, left = 44, inner = SVGW - left - 14, gw = inner / rows.length, bw = 46;
+    let s = axisY(H, top, bottom, max, 4, (v) => v.toFixed(1), left);
+    const Y = (v) => bottom - ((bottom - top) * Math.min(v, max)) / max;
+    rows.forEach((r, i) => {
+      const x = left + i * gw + gw / 2, col = r.g.startsWith("Core") ? COLORS.dace : "#8fc7bb";
+      s += `<rect x="${x - bw / 2}" y="${Y(r.v)}" width="${bw}" height="${bottom - Y(r.v)}" rx="3" fill="${col}"><title>${esc(r.g)}: ${r.v} ± ${r.sd}</title></rect>`;
+      if (r.sd) s += `<line x1="${x}" x2="${x}" y1="${Y(r.v + r.sd)}" y2="${Y(Math.max(0, r.v - r.sd))}" stroke="#2b2418"/><line x1="${x - 6}" x2="${x + 6}" y1="${Y(r.v + r.sd)}" y2="${Y(r.v + r.sd)}" stroke="#2b2418"/>`;
+      s += `<text x="${x + bw / 2 + 4}" y="${Y(r.v) + 12}" style="font-size:10px">${r.v}</text>`;
+      s += `<text x="${x}" y="${bottom + 16}" text-anchor="middle">${esc(r.g)}</text><text x="${x}" y="${bottom + 30}" text-anchor="middle" style="font-size:10px;fill:#8a7f69">n = ${r.n}</text>`;
+    });
+    return `<svg viewBox="0 0 ${SVGW} ${H}" role="img">${s}</svg>`;
+  }
+  function dumbbell(rows) {
+    const W = 1040, rowH = 22, top = 30, left = 190, right = W - 40, H = top + rows.length * rowH + 20;
+    const X = (v) => left + ((right - left) * v) / 100;
+    let s = "";
+    [0, 25, 50, 75, 100].forEach((v) => (s += `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${top - 10}" y2="${H - 14}"/><text x="${X(v)}" y="${top - 14}" text-anchor="middle">${v}%</text>`));
+    rows.forEach(([name, a, b], i) => {
+      const y = top + i * rowH + 6;
+      s += `<text x="${left - 10}" y="${y + 4}" text-anchor="end" style="font-style:italic">${esc(name)}</text>`;
+      const xa = X(a ?? 0), xb = X(b ?? 0);
+      s += `<line x1="${xa}" x2="${xb}" y1="${y}" y2="${y}" stroke="#d8cdb3" stroke-width="3"/>`;
+      s += `<circle cx="${xa}" cy="${y}" r="6" fill="${a == null ? "#fff" : "#b9ae95"}" stroke="#b9ae95" stroke-width="1.5"><title>1994: ${a ?? "not found"}</title></circle>`;
+      s += `<circle cx="${xb}" cy="${y}" r="6" fill="${b == null ? "#fff" : COLORS.goby}" stroke="${COLORS.goby}" stroke-width="1.5"><title>2009: ${b ?? "not found"}</title></circle>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+  }
+  function hbars(rows) {
+    const W = 520, rowH = 26, top = 24, left = 90, right = W - 70, H = top + rows.length * rowH + 10;
+    const X = (v) => left + (right - left) * v;
+    let s = "";
+    [0, .25, .5, .75, 1].forEach((v) => (s += `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${top - 8}" y2="${H - 8}"/><text x="${X(v)}" y="${top - 12}" text-anchor="middle">${v}</text>`));
+    rows.forEach((r, i) => {
+      const y = top + i * rowH;
+      s += `<text x="${left - 8}" y="${y + 14}" text-anchor="end" style="${r.invader ? "font-weight:600" : ""}">${esc(r.g)}</text>`;
+      s += `<rect x="${left}" y="${y + 3}" width="${Math.max(1, X(r.v) - left)}" height="16" rx="3" fill="${r.invader ? COLORS.amphipod : "#b9ae95"}"><title>${esc(r.g)}: ${r.v} (P = ${r.p})</title></rect>`;
+      s += `<text x="${X(r.v) + 6}" y="${y + 15}">${r.v.toFixed(2)}${r.p.startsWith("<") ? " *" : ""}</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+  }
+  function csvLink(name, rows) {
+    const csv = rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    return `<a class="dl" download="${name}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(csv)}">CSV ↓</a>`;
+  }
+  function chartBox(title, sub, svg, studyId, ref, csv, wide) {
+    return `<div class="chart${wide ? " wide" : ""}"><h3>${title}</h3><p class="sub">${sub}</p>${svg}
+      <div class="foot"><span>Source: ${esc(D.sources[study(studyId).source].short)} ${srcBtn(studyId, ref)}</span>${csv || ""}</div></div>`;
+  }
+
+  function renderLab() {
+    const L = D.datalab;
+    const gser = (block) => block.series.map((s) => ({ ...s, color: s.invader ? COLORS.goby : s.name === "Logperch" ? "#b9ae95" : "#d8cdb3" }));
+    $("#main").innerHTML = `
+      <section class="lab-intro">
+        <div><p class="kicker">Data lab · for researchers</p><h1>The numbers behind the case files</h1>
+          <p class="lede">Study designs, the variables each study measured, and key results re-plotted from the papers' own tables. Every chart links to its source table and can be downloaded as CSV.</p></div>
+        <div class="panel" style="font-size:.88rem"><strong>Reading note.</strong> Values are transcribed from the publications, not re-analysed from raw data. Scales differ between studies, so compare <em>patterns</em> across case files, not absolute numbers.</div>
+      </section>
+
+      <section class="section"><h2>1 · Study designs</h2>
+        <div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Case</th><th>Design</th><th>Hosts examined</th><th>Sites</th><th>Period</th><th>Statistics</th><th>Comparison data</th></tr></thead><tbody>
+          ${L.design.map((d) => { const s = study(d.study); return `<tr><td><span class="dot" style="background:${COLORS[s.id]}"></span> ${s.case_no} ${esc(s.invader_short)}<br>${srcBtn(s.id, d.ref)}</td><td>${esc(d.design)}</td><td>${esc(d.hosts)}</td><td>${esc(d.sites)}</td><td>${esc(d.period)}</td><td>${esc(d.stats)}</td><td>${esc(d.review)}</td></tr>`; }).join("")}
+        </tbody></table></div></section>
+
+      <section class="section"><h2>2 · Operationalization matrix</h2>
+        <p style="color:var(--ink-2);max-width:760px">Which variables each study used to test enemy release. Rows shaded by role: <strong>central</strong> to the study's conclusion, or <strong>secondary</strong> (reported, but not the main test). Comparison-baseline rows are where the <em>meaning</em> of the hypothesis differs.</p>
+        <div class="panel tbl-wrap"><table class="tbl heat"><thead><tr><th>Variable</th>${D.studies.map((s) => `<th style="text-align:center"><span class="dot" style="background:${COLORS[s.id]}"></span> ${s.case_no} ${esc(s.invader_short)}</th>`).join("")}</tr></thead><tbody>
+          ${L.variables.map((v) => `<tr><td>${termify(v.var)}</td>${D.studies.map((s) => `<td class="cell h${v[s.id]}">${["–", "secondary", "central"][v[s.id]]}</td>`).join("")}</tr>`).join("")}
+        </tbody></table></div></section>
+
+      <section class="section"><h2>3 · Key results, re-plotted</h2>
+        <div class="lab-grid">
+          ${chartBox(`<span class="dot" style="background:${COLORS.dace}"></span> 001 · ${esc(L.dace_prev.title)}`, "Invasion front (recent) vs core (since 1889). Whiskers: 95% confidence intervals as reported.", dotCI(L.dace_prev.rows, 70), "dace", L.dace_prev.ref, csvLink("dace_prevalence", [["group", "n_fish", "prevalence_pct", "ci_low", "ci_high"], ...L.dace_prev.rows.map((r) => [r.g, r.n, r.v, r.lo, r.hi])]))}
+          ${chartBox(`<span class="dot" style="background:${COLORS.dace}"></span> 001 · ${esc(L.dace_rich.title)}`, "Mean taxonomic richness per fish. Error bars: ± 1 SD (truncated at 0).", barsSD(L.dace_rich.rows, 1.2), "dace", L.dace_rich.ref, csvLink("dace_richness", [["group", "n_fish", "mean", "sd"], ...L.dace_rich.rows.map((r) => [r.g, r.n, r.v, r.sd])]))}
+          ${chartBox(`<span class="dot" style="background:${COLORS.goby}"></span> 002 · ${esc(L.goby_prev.title)}`, "Recently invaded St. Lawrence River sites; ~30 fish per species and site." + legend(gser(L.goby_prev)), groupedBars(L.goby_prev.sites, gser(L.goby_prev), 100, { fmt: (v) => v + "%" }), "goby", L.goby_prev.ref, csvLink("goby_prevalence", [["species", ...L.goby_prev.sites], ...L.goby_prev.series.map((s) => [s.name, ...s.v])]))}
+          ${chartBox(`<span class="dot" style="background:${COLORS.goby}"></span> 002 · ${esc(L.goby_k.title)}`, "K = weight/length³ × 10⁵. Gobies are heavier for their length; the paper found no link between K and parasite load in gobies." + legend(gser(L.goby_k)), groupedBars(L.goby_k.sites, gser(L.goby_k), 3, { fmt: (v) => v.toFixed(1) }), "goby", L.goby_k.ref, csvLink("goby_condition", [["species", ...L.goby_k.sites], ...L.goby_k.series.map((s) => [s.name, ...s.v])]))}
+          ${chartBox(`<span class="dot" style="background:${COLORS.goby}"></span> 002 · ${esc(L.goby_taxa.title)}`, `<span class="legend-inline" style="display:inline-flex"><span><i style="background:#b9ae95;border-radius:50%"></i>1994 (n = 62)</span><span><i style="background:${COLORS.goby};border-radius:50%"></i>2009 (n = 42)</span><span><i style="border:1.5px solid #b9ae95;border-radius:50%"></i>open = not found that year</span></span> Component richness rose from 6 to 15 taxa; 1994 data from Muzzall et al. (1995).`, dumbbell(L.goby_taxa.rows), "goby", L.goby_taxa.ref, csvLink("goby_lake_st_clair_taxa", [["taxon", "prev_1994_pct", "prev_2009_pct"], ...L.goby_taxa.rows]), true)}
+          ${chartBox(`<span class="dot" style="background:${COLORS.amphipod}"></span> 003 · ${esc(L.amph_zero.title)}`, esc(L.amph_zero.note) + " * P < 0.05.", hbars(L.amph_zero.rows), "amphipod", L.amph_zero.ref, csvLink("amphipod_false_zero", [["lineage", "p_false_zero", "p_value"], ...L.amph_zero.rows.map((r) => [r.g, r.v, r.p])]))}
+          <div class="chart"><h3><span class="dot" style="background:${COLORS.amphipod}"></span> 003 · Pairwise outcome vs. G. roeseli</h3><p class="sub">Qualitative results from Fig. 2 (prevalence, all parasites) and Fig. 4 / Table 1 (size-abundance curve shape).</p>
+            <table class="tbl"><thead><tr><th>Native lineage</th><th>Infection vs invader</th><th>Parasite-induced mortality</th></tr></thead><tbody>
+            ${study("amphipod").exhibit.lineup.map((m) => `<tr><td>${m.name}</td><td>${m.infection === "more" ? "more infected" : m.infection === "similar" ? "similar" : "less infected"}</td><td>${m.mortality ? "yes (bell-shaped)" : "not detected"}</td></tr>`).join("")}
+            <tr><td><strong>G. roeseli</strong></td><td>reference</td><td>not detected (rising)</td></tr></tbody></table>
+            <div class="foot"><span>Source: ${esc(D.sources.galipaud2017.short)} ${srcBtn("amphipod", { loc: "3. Results; Fig. 2; Fig. 4; Table 1", page: "Fig. 2, Fig. 4, Table 1", anchor: "#fig4" })}</span></div></div>
+        </div></section>
+
+      <section class="section panel"><h2>4 · Data and reproducibility</h2>
+        <p>All extracted values, source locations and H-O-C-E statements are in one file. The charts on this page are drawn from its <code>datalab</code> block.</p>
+        <p><a class="btn" href="data/studies.json" download>Download studies.json</a> <a class="btn ghost" href="#/method">Extraction method</a></p></section>`;
   }
 
   /* ---------- boot ---------- */
