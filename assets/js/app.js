@@ -883,12 +883,9 @@
           <p class="sub">Annotation rows per code, all habitats (suffixes g/s merged). <span class="legend-inline" style="display:inline-flex"><span><i style="background:${col.Supported}"></i>Supported</span><span><i style="background:${col.Undecided}"></i>Undecided</span><span><i style="background:${col.Questioned}"></i>Questioned</span></span></p>
           <div class="stacks">${stack}</div>
           <div class="foot"><span>${esc(H.by_code_note)} Source: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.file)}</a></span>${csvLink("hi_knowledge_by_code", [["code", "label", "supported", "questioned", "undecided"], ...H.by_code.map((r) => [r.code, r.label, r.Supported, r.Questioned, r.Undecided])])}</div></div>
-        <div class="chart wide"><h3>The 19 freshwater rows in the sheet</h3>
-          <p class="sub">Freshwater studies are only ${H.rows_freshwater} of ${H.rows_total} annotation rows. Our case 002 is highlighted.</p>
-          <div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Study</th><th>Code</th><th>Verdict</th><th>Species</th></tr></thead><tbody>
-          ${H.freshwater.map((r) => `<tr${/Gendron/.test(r.authors) ? ' class="hl"' : ""}><td data-label="Study">${esc(r.authors.split(",")[0].split(" ")[0])} et al. ${r.year}<br><small style="color:var(--ink-3)">${esc(r.title)}</small></td><td data-label="Code"><span class="code">${esc(r.code)}</span></td><td data-label="Verdict">${esc(r.verdict)}</td><td data-label="Species"><em>${esc(r.species)}</em></td></tr>`).join("")}
-          </tbody></table></div>
-          <div class="foot"><span>Source: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.file)}</a>, sheet "Relevant papers".</span><a class="dl" href="data/hi-knowledge-freshwater.csv" download>CSV ↓</a></div></div>
+        <div class="chart wide"><h3>Freshwater in the sheet</h3>
+          <p style="margin:.2rem 0 0">Only <strong>${H.rows_freshwater} of ${H.rows_total}</strong> annotation rows are freshwater studies (${H.freshwater.filter((r) => r.verdict === "Supported").length} supported, ${H.freshwater.filter((r) => r.verdict === "Questioned").length} questioned, ${H.freshwater.filter((r) => r.verdict === "Undecided").length} undecided). Our case 002, Gendron et al. 2012, is one of them.</p>
+          <div class="foot"><span>Source: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.file)}</a>, sheet "Relevant papers".</span><a class="dl" href="data/hi-knowledge-freshwater.csv" download>All 19 rows (CSV) ↓</div></div>
       </div></section>`;
   }
 
