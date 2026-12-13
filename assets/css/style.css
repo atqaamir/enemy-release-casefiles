@@ -170,16 +170,6 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 .meter-explain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: .8rem; font-size: .9rem; color: var(--ink-2); }
 .meter-explain div { border-left: 3px solid var(--c); padding-left: .7rem; }
 
-/* quiz */
-.quiz { display: grid; gap: 1rem; }
-.q { background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
-.q p { font-weight: 500; }
-.q .opts { display: flex; gap: .5rem; flex-wrap: wrap; }
-.q button { font: .9rem var(--sans); padding: .45rem .9rem; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; cursor: pointer; }
-.q button.right { background: #dcecd9; border-color: var(--v-supports); }
-.q button.wrong { background: #f3dcd5; border-color: #b8442f; }
-.q .why { margin: .7rem 0 0; font-size: .9rem; color: var(--ink-2); }
-
 /* ---------- CASE FILE ---------- */
 .folder-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; font-size: .9rem; }
 .folder-nav a { color: var(--ink-2); }

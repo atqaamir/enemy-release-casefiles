@@ -597,30 +597,6 @@
       <figcaption>${bell ? "Bell curve: heavily infected adults disappear → parasites kill" : "Rising curve: load keeps growing with size → no detectable deaths"}<br><small>schematic · x = body size, y = parasites</small></figcaption></figure>`;
   }
 
-  function quizHTML() {
-    return `<section class="section" aria-labelledby="quiz-h">
-        <div class="section-head"><div><p class="kicker">Check yourself</p><h2 id="quiz-h">Could you brief a colleague?</h2></div></div>
-        <div class="quiz">${D.quiz.map((q, i) => `
-          <div class="q" data-q="${i}"><p>${i + 1}. ${esc(q.q)}</p>
-            <div class="opts">${q.options.map((o, j) => `<button data-a="${j}">${esc(o)}</button>`).join("")}</div>
-            <p class="why" hidden></p></div>`).join("")}</div>
-      </section>`;
-  }
-  function bindQuiz() {
-    $$(".q").forEach((qel) => {
-      const q = D.quiz[+qel.dataset.q];
-      $$("button", qel).forEach((b) => b.addEventListener("click", () => {
-        $$("button", qel).forEach((x) => x.classList.remove("right", "wrong"));
-        const ok = +b.dataset.a === q.answer;
-        b.classList.add(ok ? "right" : "wrong");
-        if (!ok) $$("button", qel)[q.answer].classList.add("right");
-        const why = $(".why", qel);
-        why.hidden = false;
-        why.textContent = (ok ? "Correct. " : "Not quite. ") + q.why;
-      }));
-    });
-  }
-
   /* ---------- BRIEFING ---------- */
   function renderBriefing() {
     const H = D.hypothesis;
@@ -667,10 +643,8 @@
         <h2>The three cases</h2>
         <div class="cards">${D.studies.map(cardHTML).join("")}</div>
       </section>
-      ${quizHTML()}
       <p style="text-align:center"><a class="btn" href="#/">Go to the overview →</a></p>
     </article>`;
-    bindQuiz();
   }
 
   /* ---------- METHOD ---------- */

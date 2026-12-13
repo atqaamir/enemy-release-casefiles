@@ -697,38 +697,6 @@
       ]
     }
   ],
-  "quiz": [
-    {
-      "q": "A colleague says 'enemy release is permanent'. Which case file is your strongest counter-evidence?",
-      "options": [
-        "001 Dace",
-        "002 Round goby",
-        "003 Amphipods"
-      ],
-      "answer": 1,
-      "why": "In Lake St. Clair the goby went from 6 to 15 parasite kinds in 15 years. (Case 001 actually points the other way: dace stayed parasite-poor for 120+ years.)"
-    },
-    {
-      "q": "Which case file tests whether parasites harm the invader less, not just whether it has fewer?",
-      "options": [
-        "001 Dace",
-        "002 Round goby",
-        "003 Amphipods"
-      ],
-      "answer": 2,
-      "why": "Case 003 uses body-size patterns to detect parasite-induced death and models resistance after contact."
-    },
-    {
-      "q": "Case 001 and case 002 both report 'fewer parasites'. What is the key difference?",
-      "options": [
-        "They used different parasite species",
-        "001 compares with the home range, 002 with native neighbours",
-        "001 studied a lake, 002 a river"
-      ],
-      "answer": 1,
-      "why": "Same direction, different comparison baseline: biogeographic vs community. That is a difference in meaning, not just in measurement."
-    }
-  ],
   "datalab": {
     "design": [
       {
