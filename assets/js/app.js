@@ -191,7 +191,7 @@
 
       <section class="section panel" id="map-section" aria-labelledby="map-h">
         <div class="section-head"><div><p class="kicker">The same picture, simplified</p><h2 id="map-h">The meaning map</h2></div>
-          <p>Each study asks a slightly different version of “enemy release”. Columns: <em>who is the invader compared with?</em> Rows: <em>what does “release” mean?</em> Click a chip for details.</p></div>
+          <p>Each study asks a slightly different version of “enemy release”.</p></div>
         ${meaningMap()}
         <div class="sankey-info" id="map-info" aria-live="polite">Click a chip to see what that study measured and found. <span class="clock" aria-hidden="true">⏱</span> = the study also asks whether release lasts over time.</div>
         
