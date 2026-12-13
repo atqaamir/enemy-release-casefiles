@@ -885,7 +885,7 @@
           <div class="foot"><span>${esc(H.by_code_note)} Source: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.file)}</a></span>${csvLink("hi_knowledge_by_code", [["code", "label", "supported", "questioned", "undecided"], ...H.by_code.map((r) => [r.code, r.label, r.Supported, r.Questioned, r.Undecided])])}</div></div>
         <div class="chart wide"><h3>Freshwater in the sheet</h3>
           <p style="margin:.2rem 0 0">Only <strong>${H.rows_freshwater} of ${H.rows_total}</strong> annotation rows are freshwater studies (${H.freshwater.filter((r) => r.verdict === "Supported").length} supported, ${H.freshwater.filter((r) => r.verdict === "Questioned").length} questioned, ${H.freshwater.filter((r) => r.verdict === "Undecided").length} undecided). Our case 002, Gendron et al. 2012, is one of them.</p>
-          <div class="foot"><span>Source: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.file)}</a>, sheet "Relevant papers".</span><a class="dl" href="data/hi-knowledge-freshwater.csv" download>All 19 rows (CSV) ↓</div></div>
+          <div class="foot"><span>Source: <a href="${esc(H.url)}" target="_blank" rel="noopener">${esc(H.file)}</a>, sheet "Relevant papers".</span><a class="dl" href="data/hi-knowledge-freshwater.csv" download>All 19 rows (CSV) ↓</a></div></div>
       </div></section>`;
   }
 
@@ -930,7 +930,7 @@
 
       ${hikSection()}
       <section class="section panel"><h2>5 · Data and reproducibility</h2>
-        <p>All extracted values, source locations and H-O-C-E statements are in one file. The charts on this page are drawn from its <code>datalab</code> and <code>hi_knowledge</code> blocks. The 19 freshwater rows of the Hi Knowledge sheet are also saved as CSV.</p>
+        <p>All extracted values, source locations and H-O-C-E statements are in one <a href="data/studies.json" target="_blank" rel="noopener">file</a>. The charts on this page are drawn from its <code>datalab</code> and <code>hi_knowledge</code> blocks. The 19 freshwater rows of the Hi Knowledge sheet are also saved as CSV.</p>
         <p><a class="btn" href="data/studies.json" download>Download studies.json</a> <a class="btn ghost" href="data/hi-knowledge-freshwater.csv" download>Hi Knowledge freshwater rows (CSV)</a> <a class="btn ghost" href="#/method">Extraction method</a></p></section>`;
   }
 
