@@ -370,3 +370,6 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
   .steps { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
   .steps button { justify-content: flex-start; padding: .5rem .6rem; font-size: .86rem; }
 }
+@media (max-width: 900px) { #sankey-section { display: none; } }
+#sankey-section, #map-section { scroll-margin-top: 90px; }
+@media (max-width: 700px) { #map-section { scroll-margin-top: 130px; } }

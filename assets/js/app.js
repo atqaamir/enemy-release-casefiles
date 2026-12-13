@@ -141,7 +141,7 @@
           </svg>
           <div class="hero-actions">
             <a class="btn" href="#/briefing">New to this? 2-minute briefing</a>
-            <a class="btn ghost" href="#sankey-section">Jump to the comparison</a>
+            <button class="btn ghost" data-scroll="compare">Jump to the comparison</button>
           </div>
         </div>
         <div class="hypo-card">
@@ -234,6 +234,10 @@
     $$(".lens-tabs button").forEach((b) => b.addEventListener("click", () => initLens(b.dataset.lens)));
     drawSankey();
     initMap();
+    $$('[data-scroll="compare"]').forEach((b) => b.addEventListener("click", () => {
+      const target = window.matchMedia("(max-width: 900px)").matches ? "#map-section" : "#sankey-section";
+      $(target).scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
   }
 
   function cardHTML(s) {
