@@ -215,7 +215,7 @@
         <div class="section-head"><div><p class="kicker">The same picture, simplified</p><h2 id="map-h">The meaning map</h2></div>
           <p>Each study asks a slightly different version of “enemy release”.</p></div>
         ${meaningMap()}
-        <div class="sankey-info" id="map-info" aria-live="polite">Tap or click any box or heading for an explanation. Grey codes (HA, AN, I, D) are the sub-hypothesis codes of the <a href="#/lab" data-lab-hik>Hi Knowledge expert annotations</a>. <span class="clock" aria-hidden="true">⏱</span> = the study also asks whether release lasts over time.</div>
+        <div class="sankey-info" id="map-info" aria-live="polite">Tap or click any box or heading for an explanation. Grey codes (HA, AN, I, D) are the sub-hypothesis codes of the <a href="#/lab" data-lab-hik>Hi Knowledge expert annotations</a>.</div>
         
       </section>
 
@@ -332,8 +332,8 @@
       cells += `<div class="mm-row r${ri}" data-tip="${esc(rowTip[ri])}"><strong>${r} <span class="code">${["I", "D"][ri]}</span></strong><span>${rowSub[ri]}</span></div>`;
       cols.forEach((c, ci) => {
         const chips = MAP_CHIPS.map((ch, i) => ({ ...ch, i })).filter((ch) => ch.col === ci && ch.row === ri);
-        cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}" data-tip="${esc(rowTip[ri])}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · Hi Knowledge code ${ch.code} · ${ch.resLabel}: ${ch.text}${ch.clock ? " ⏱ Also tests whether release lasts over time." : ""}${ch.hik ? " " + ch.hik : ""} Click for the source.`)}">
-            <span class="mm-case">${s.case_no} ${esc(s.invader_short)}${ch.clock ? ' <span class="clock" title="also tests time">⏱</span>' : ""} <span class="code">${ch.code}</span></span>
+        cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}" data-tip="${esc(rowTip[ri])}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · Hi Knowledge code ${ch.code} · ${ch.resLabel}: ${ch.text}${ch.clock ? " Also tests whether release lasts over time." : ""}${ch.hik ? " " + ch.hik : ""} Click for the source.`)}">
+            <span class="mm-case">${s.case_no} ${esc(s.invader_short)} <span class="code">${ch.code}</span></span>
             <span class="mm-res ${ch.res}">${ch.resLabel}</span></button>`; }).join("")
           : `<p class="mm-empty" data-tip="${esc(emptyTip)}"><span class="mm-long">Not tested by these three studies.<br><small>Code HAD: 26 studies in the Hi Knowledge sheet test it.</small></span><span class="mm-short">Not tested here · HAD</span></p>`}</div>`;
       });
