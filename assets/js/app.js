@@ -220,6 +220,14 @@
           <div class="meter-labels"><span>Contradicts</span><span>Neutral / mixed</span><span>Supports</span></div>
         </div>
         <div class="meter-explain">${D.studies.map((s) => `<div class="c-${s.id}"><strong>${s.case_no} ${esc(s.invader_short)}:</strong> ${esc(s.one_liner)}</div>`).join("")}</div>
+      </section>
+      <section class="section" aria-labelledby="refs-h">
+        <div class="section-head"><div><p class="kicker">Sources</p><h2 id="refs-h">The three publications</h2></div></div>
+        <div class="refs-list">${D.studies.map((s) => { const src = D.sources[s.source]; return `<div class="ref-item c-${s.id}">
+          <span class="case-no">CASE ${s.case_no}</span>
+          <p>${esc(src.citation)}</p>
+          <p class="ref-links"><a href="https://doi.org/${esc(src.doi)}" target="_blank" rel="noopener">doi: ${esc(src.doi)} ↗</a> <span class="pill">${esc(src.access.split(" (")[0])}</span> <a href="#/case/${s.id}">Open case file →</a></p></div>`; }).join("")}</div>
+        <p class="sankey-note">Hypothesis definition: Enders et al. 2020, Global Ecology and Biogeography 29:978-991. Full method and background references: <a href="#/method">Method</a>.</p>
       </section>`;
 
     initLens("H");
