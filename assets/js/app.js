@@ -315,7 +315,7 @@
       text: "Harm: no sign of parasite-caused deaths in the invader, unlike 5 native lineages; but 2 native lineages did just as well.", ref: 1 }
   ];
   function meaningMap() {
-    const cols = ["…itself, back in its home range", "…native species living alongside it"];
+    const cols = ["Compared with itself in its home range", "Compared with native species living alongside it"];
     const colTag = ["Biogeographic · HA", "Community · AN"];
     const colShort = ["vs. itself at home", "vs. native neighbours"];
     const rows = ["Fewer enemies", "Less harm from enemies"];
@@ -335,10 +335,10 @@
         cells += `<div class="mm-cell c${ci} r${ri}" data-label="${esc(r)}" data-tip="${esc(rowTip[ri])}">${chips.length ? chips.map((ch) => { const s = study(ch.id); return `<button class="mm-chip c-${ch.id}" data-chip="${ch.i}" data-tip="${esc(`Case ${s.case_no} · Hi Knowledge code ${ch.code} · ${ch.resLabel}: ${ch.text}${ch.clock ? " Also tests whether release lasts over time." : ""}${ch.hik ? " " + ch.hik : ""} Click for the source.`)}">
             <span class="mm-case">${s.case_no} ${esc(s.invader_short)} <span class="code">${ch.code}</span></span>
             <span class="mm-res ${ch.res}">${ch.resLabel}</span></button>`; }).join("")
-          : `<p class="mm-empty" data-tip="${esc(emptyTip)}"><span class="mm-long">Not tested by these three studies.<br><small>Code HAD: 26 studies in the Hi Knowledge sheet test it.</small></span><span class="mm-short">Not tested here · HAD</span></p>`}</div>`;
+          : `<p class="mm-empty" data-tip="${esc(emptyTip)}"><span class="mm-long">Not tested by these three studies.<br><small>Code HAD: 26 annotations in the Hi Knowledge sheet test it.</small></span><span class="mm-short">Not tested here · HAD</span></p>`}</div>`;
       });
     });
-    return `<div class="mm"><div class="mm-corner">Compared with…<br><small>(meaning)</small></div>
+    return `<div class="mm"><div class="mm-corner"></div>
       ${cols.map((c, i) => `<div class="mm-head c${i}" data-tip="${esc(colTip[i])}"><span class="mm-long">${c}</span><span class="mm-short">${colShort[i]}</span><span class="pill">${colTag[i]}</span></div>`).join("")}${cells}</div>`;
   }
   function initMap() {
