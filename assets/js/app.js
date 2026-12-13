@@ -456,10 +456,8 @@
     const s = study(id);
     const src = D.sources[s.source];
     const idx = D.studies.indexOf(s);
-    const prev = D.studies[(idx + 2) % 3], next = D.studies[(idx + 1) % 3];
     $("#main").innerHTML = `
-      <div class="folder-nav"><a href="#/">← Back to overview</a>
-        <span>Other files: <a href="#/case/${prev.id}">${prev.case_no} ${esc(prev.invader_short)}</a> · <a href="#/case/${next.id}">${next.case_no} ${esc(next.invader_short)}</a></span></div>
+      <div class="folder-nav"><a href="#/">← Back to overview</a></div>
       <div class="folder c-${s.id}" data-tab="CASE FILE ${s.case_no}">
         <div class="sheet">
           <div class="case-head">
