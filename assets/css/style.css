@@ -394,3 +394,9 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.2rem); out
 .nav .nav-menu a.active { background: var(--manila); color: var(--ink); font-weight: 500; }
 .nav .nav-menu a.active small { color: var(--ink-2); }
 @media (max-width: 520px) { .nav-drop > button { padding: .35rem .6rem; font-size: .84rem; } .nav-menu { min-width: 230px; } }
+.case-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.4rem 0 0; }
+.key-item { display: flex; flex-direction: column; gap: .15rem; text-decoration: none; background: var(--paper-2); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 8px; padding: .7rem .9rem; font-size: .84rem; color: var(--ink-2); transition: transform .15s; }
+.key-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.key-item .case-no { font: .78rem var(--type); color: var(--c); }
+.key-item strong { color: var(--ink); font-size: .92rem; font-weight: 600; }
+@media (max-width: 900px) { .case-key { grid-template-columns: 1fr; } }

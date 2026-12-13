@@ -828,6 +828,9 @@
           <p class="lede">Study designs, the variables each study measured, and key results re-plotted from the papers' own tables. Every chart links to its source table and can be downloaded as CSV.</p></div>
         <div class="panel" style="font-size:.88rem"><strong>Reading note.</strong> Values are transcribed from the publications, not re-analysed from raw data. Scales differ between studies, so compare <em>patterns</em> across case files, not absolute numbers.</div>
       </section>
+      <div class="case-key" aria-label="Case key">
+        ${D.studies.map((s) => `<a class="key-item c-${s.id}" href="#/case/${s.id}"><span class="case-no">CASE ${s.case_no}</span><strong>${esc(s.invader)}</strong><span>${esc(s.place)} · ${esc(D.sources[s.source].short)}</span></a>`).join("")}
+      </div>
 
       <section class="section"><h2>1 · Study designs</h2>
         <div class="panel tbl-wrap"><table class="tbl stack"><thead><tr><th>Case</th><th>Design</th><th>Hosts examined</th><th>Sites</th><th>Period</th><th>Statistics</th><th>Comparison data</th></tr></thead><tbody>
