@@ -650,17 +650,18 @@
       animateBars(el);
     } else {
       const [a, b] = ex.years;
-      el.innerHTML = `<div class="slider"><span>${a.year}</span><input type="range" min="0" max="1" step="1" value="0" aria-label="Year"><span>${b.year}</span></div>
+      el.innerHTML = `<div class="ex-controls year-toggle" role="group" aria-label="Survey year">${[a, b].map((y, i) => `<button aria-pressed="${i === 0}" data-i="${i}">${y.year}</button>`).join("")}</div>
         <div class="fishbowl" aria-live="polite"></div>`;
-      const input = $("input", el), bowl = $(".fishbowl", el);
-      const paint = () => {
-        const y = +input.value ? b : a;
+      const btns = $$(".year-toggle button", el), bowl = $(".fishbowl", el);
+      const paint = (i) => {
+        const y = i ? b : a;
+        btns.forEach((btn) => btn.setAttribute("aria-pressed", +btn.dataset.i === i));
         const worms = Math.round(y.per_fish * 4);
         bowl.innerHTML = `<figure><div class="worms">${'<span class="worm"></span>'.repeat(y.taxa)}</div><figcaption><strong>${y.taxa} parasite kinds</strong><br>${y.year} · ${esc(y.label)} · n = ${y.n}</figcaption></figure>
           <figure><div class="worms">${'<span class="worm" style="background:#a2650f"></span>'.repeat(worms)}</div><figcaption><strong>${y.per_fish.toFixed(2)} kinds per fish</strong><br>(each dot = 0.25)</figcaption></figure>`;
       };
-      input.addEventListener("input", paint);
-      paint();
+      btns.forEach((btn) => btn.addEventListener("click", () => paint(+btn.dataset.i)));
+      paint(0);
     }
   }
 
